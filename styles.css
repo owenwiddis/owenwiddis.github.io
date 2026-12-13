@@ -430,3 +430,11 @@ main.wrap{position:relative;isolation:isolate}
 .about-bento--conf .conf-b{grid-column:2;grid-row:1;aspect-ratio:3/4}
 .about-bento--conf .conf-a img{position:absolute;inset:0}
 @media(max-width:700px){.about-bento--conf{grid-template-columns:1fr}.about-bento--conf .conf-a{grid-column:1;aspect-ratio:4/3}.about-bento--conf .conf-b{grid-column:1;grid-row:2}}
+
+/* Conference photos v2: keep the group shot uncropped (4:3) */
+.about-bento--conf{grid-template-columns:1.6fr 1fr;align-items:stretch}
+.about-bento--conf .conf-a{aspect-ratio:4/3}
+.about-bento--conf .conf-a img{position:static;inset:auto;width:100%;height:100%;object-fit:cover}
+.about-bento--conf .conf-b{aspect-ratio:auto}
+.about-bento--conf .conf-b img{position:absolute;inset:0;object-position:50% 60%}
+@media(max-width:700px){.about-bento--conf .conf-b{aspect-ratio:3/4}}
