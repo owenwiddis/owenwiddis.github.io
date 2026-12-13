@@ -423,3 +423,10 @@ main.wrap{position:relative;isolation:isolate}
 .to-top svg{width:18px;height:18px}
 @media(max-width:700px){.to-top{right:16px;bottom:16px}}
 @media(prefers-reduced-motion:reduce){.to-top{transition:none}}
+
+/* Conference photos */
+.about-bento--conf{grid-template-columns:1.6fr 1fr;grid-template-rows:auto;margin-top:26px}
+.about-bento--conf .conf-a{grid-column:1;grid-row:1}
+.about-bento--conf .conf-b{grid-column:2;grid-row:1;aspect-ratio:3/4}
+.about-bento--conf .conf-a img{position:absolute;inset:0}
+@media(max-width:700px){.about-bento--conf{grid-template-columns:1fr}.about-bento--conf .conf-a{grid-column:1;aspect-ratio:4/3}.about-bento--conf .conf-b{grid-column:1;grid-row:2}}
