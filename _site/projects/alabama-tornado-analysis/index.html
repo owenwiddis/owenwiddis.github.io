@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Environmental data, GIS, and research." />
+    <title>Alabama Tornado Analysis | Owen Widdis</title>
+    <link rel="icon" type="image/png" href="/assets/owen-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header wrap">
+      <a class="brand" href="/" aria-label="Owen Widdis home"><img class="brand-mark" src="/assets/owen-logo.png" alt="" /> Owen Widdis</a>
+      <nav aria-label="Primary navigation">
+        <a href="/projects.html">Projects</a>
+        <a href="/about.html">About</a>
+        <a href="/assets/resume.pdf" target="_blank" rel="noreferrer">Résumé</a>
+        <a href="mailto:walkerwiddis@gmail.com">Contact</a>
+      </nav>
+    </header>
+
+    <main class="wrap">
+      <article class="project-page">
+  <a class="back-link" href="/projects.html">← All projects</a>
+  <p class="project-kind">GIS · Data analysis</p>
+  <h1>Alabama Tornado Analysis</h1>
+  <p class="lead">How have tornado frequency, intensity, and inflation-adjusted damages changed in Alabama from 1950 to 2025?</p>
+
+  
+  <a class="project-hero-link" href="/assets/covers/alabama-tornado-analysis.png" target="_blank" rel="noopener">
+    <img class="project-hero" src="/assets/covers/alabama-tornado-analysis.png" alt="Alabama Tornado Analysis map" />
+  </a>
+  
+
+  <div class="metadata">
+    <b>When</b><span>Fall 2025</span>
+    <b>Tools</b><span>R · ArcGIS Online · Linear regression · Mann-Kendall test</span>
+    <b>Role</b><span>Independent research project</span>
+  </div>
+
+  <div class="prose project-body">
+    <h2 id="background">Background</h2>
+
+<p>In 2008, while on a family trip to the Wisconsin Dells, we were forced to take shelter in a roadside ditch to escape an oncoming tornado. Thankfully, we emerged unharmed, but the experience left a lasting impression on me. As I grew older, that encounter sparked an interest in tornadoes and their effects on infrastructure, the environment, and the lives of those in their path.</p>
+
+<h2 id="research-question">Research Question</h2>
+
+<p>With growing concern about climate change and its potential impact on storm intensity, I became interested in exploring how shifts in atmospheric conditions have influenced tornadoes. Specifically, I wanted to investigate whether or not there is an effect on inflation-adjusted damage costs from tornadoes in Alabama from 1950–2025.</p>
+
+<h3 id="intensity-variables">Intensity variables</h3>
+
+<p>To measure the intensity of a given storm, I considered several variables. In 1971, Ted Fujita developed the Fujita Scale to distinguish between weak and strong tornadoes. This scale was quickly adopted by the meteorological community; however, long-term use revealed several inconsistencies and inaccuracies in storm ratings. Researchers at Texas Tech University proposed the Enhanced Fujita (EF) Scale in 2004, building upon the original framework, which rates storms on a scale of 0–5, with 5 being the most intensive. The EF Scale uses damage indicators and degrees of damage to estimate wind speeds, which are then used to assign a storm’s rating. The National Weather Service officially adopted the EF Scale in 2007.</p>
+
+<p>It is important to note that the dataset used for this project (the Storm Events Database from the National Oceanic and Atmospheric Administration) includes both F and EF Scale ratings (F Scale: 1950–February 1, 2007; EF Scale: February 1, 2007–2025). Tornadoes that occurred prior to the development of the Fujita Scale in 1971 were rated retroactively using newspaper reports, eyewitness accounts, and other available documentation describing storm impacts.</p>
+
+<p>Second, I examined damage estimates from each storm across two variables: property damage and crop damage. To account for inflation, I used the <code class="language-plaintext highlighter-rouge">quantmod</code> library to access Federal Reserve Consumer Price Index (CPI) data for each month from 1950 to 2025 and adjusted all damage estimates accordingly.</p>
+
+<h3 id="focus-area">Focus area</h3>
+
+<p>I selected Alabama as my focus region for several key reasons. First and foremost, Alabama experiences a high frequency of tornadic activity. Second, the state has been affected by numerous high-impact and costly tornado events, largely due to its relatively dense human and built infrastructure compared to other tornado-prone regions such as Kansas and Oklahoma, which are more predominantly rural and agricultural. As a result, Alabama represents a compelling case study, as it encompasses a mix of agricultural land use and concentrated population centers, allowing for an examination of tornado impacts across varied infrastructure types.</p>
+
+<h2 id="methods">Methods</h2>
+
+<h3 id="loading-the-data">Loading the data</h3>
+
+<p>The data wrangling component of this project was quite tricky. While I initially attempted to clean the data in R, I transitioned to Python using the <code class="language-plaintext highlighter-rouge">pandas</code> library, which proved more efficient and painless for handling the data. The Python script accesses multiple CSV exports from the NOAA Storm Events Database and then merges them into a single dataset for analysis.</p>
+
+<div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Load CSV</span><span class="w">
+</span><span class="n">tornado_df</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"C:/Users/walke/Documents/umich/courses/SI544/final_proj/tornado_analysis/merged/mega_tornado_filtered.csv"</span><span class="p">)</span><span class="w">
+</span></code></pre></div></div>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Rows: 3377 Columns: 16
+── Column specification ──────────────────────────────────
+Delimiter: ","
+chr  (5): BEGIN_DATE, END_DATE, CZ_NAME_STR, EVENT_TYPE, TOR_F_SCALE
+dbl (11): EVENT_ID, TOR_LENGTH, TOR_WIDTH, DEATHS_DIRECT, INJURIES_DIRECT, D...
+
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.
+</code></pre></div></div>
+
+<div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Convert numeric columns</span><span class="w">
+</span><span class="n">numeric_cols</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="w">
+  </span><span class="s2">"TOR_LENGTH"</span><span class="p">,</span><span class="w"> </span><span class="s2">"TOR_WIDTH"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"DEATHS_DIRECT"</span><span class="p">,</span><span class="w"> </span><span class="s2">"INJURIES_DIRECT"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"DAMAGE_PROPERTY_NUM"</span><span class="p">,</span><span class="w"> </span><span class="s2">"DAMAGE_CROPS_NUM"</span><span class="w">
+</span><span class="p">)</span><span class="w">
+
+</span><span class="n">tornado_df</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">tornado_df</span><span class="w"> </span><span class="o">%&gt;%</span><span class="w">
+  </span><span class="n">mutate</span><span class="p">(</span><span class="n">across</span><span class="p">(</span><span class="n">all_of</span><span class="p">(</span><span class="n">numeric_cols</span><span class="p">),</span><span class="w"> </span><span class="o">~</span><span class="nf">as.numeric</span><span class="p">(</span><span class="n">.</span><span class="p">)))</span><span class="w">
+
+</span><span class="n">tornado_df</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">tornado_df</span><span class="w"> </span><span class="o">%&gt;%</span><span class="w">
+  </span><span class="n">mutate</span><span class="p">(</span><span class="w">
+    </span><span class="n">BEGIN_DATE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mdy</span><span class="p">(</span><span class="n">BEGIN_DATE</span><span class="p">),</span><span class="w">
+    </span><span class="n">END_DATE</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">mdy</span><span class="p">(</span><span class="n">END_DATE</span><span class="p">),</span><span class="w">
+    </span><span class="n">DATE</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="n">as.Date</span><span class="p">(</span><span class="n">BEGIN_DATE</span><span class="p">),</span><span class="w">
+    </span><span class="n">YEAR</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="n">year</span><span class="p">(</span><span class="n">BEGIN_DATE</span><span class="p">)</span><span class="w">
+  </span><span class="p">)</span><span class="w">
+
+</span><span class="n">tornado_df</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">tornado_df</span><span class="w"> </span><span class="o">%&gt;%</span><span class="w">
+  </span><span class="n">select</span><span class="p">(</span><span class="w">
+    </span><span class="o">-</span><span class="n">EVENT_ID</span><span class="p">,</span><span class="w">
+    </span><span class="o">-</span><span class="n">CZ_NAME_STR</span><span class="p">,</span><span class="w">
+    </span><span class="o">-</span><span class="n">EVENT_TYPE</span><span class="w">
+  </span><span class="p">)</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="joining-cpi-data-and-cleaning-the-dataframe">Joining CPI data and cleaning the dataframe</h3>
+
+<div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Download CPI from FRED (monthly)</span><span class="w">
+</span><span class="n">getSymbols</span><span class="p">(</span><span class="s2">"CPIAUCSL"</span><span class="p">,</span><span class="w"> </span><span class="n">src</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"FRED"</span><span class="p">)</span><span class="w">
+</span></code></pre></div></div>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>[1] "CPIAUCSL"
+</code></pre></div></div>
+
+<div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">cpi_df</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">CPIAUCSL</span><span class="w"> </span><span class="o">%&gt;%</span><span class="w">
+  </span><span class="n">data.frame</span><span class="p">(</span><span class="n">date</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">index</span><span class="p">(</span><span class="n">.</span><span class="p">))</span><span class="w"> </span><span class="o">%&gt;%</span><span class="w">
+  </span><span class="n">as_tibble</span><span class="p">()</span><span class="w"> </span><span class="o">%&gt;%</span><span class="w">
+  </span><span class="n">rename</span><span class="p">(</span><span class="n">CPIAUCSL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CPIAUCSL</span><span class="p">)</span><span class="w">
+
+</span><span class="n">target_cpi</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">324.368</span><span class="w">
+
+</span><span class="n">cpi_df</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">cpi_df</span><span class="w"> </span><span class="o">%&gt;%</span><span class="w">
+  </span><span class="n">mutate</span><span class="p">(</span><span class="n">adj_factor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">target_cpi</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">CPIAUCSL</span><span class="p">)</span><span class="w">
+
+</span><span class="n">tornado_df</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">tornado_df</span><span class="w"> </span><span class="o">%&gt;%</span><span class="w">
+  </span><span class="n">mutate</span><span class="p">(</span><span class="w">
+    </span><span class="n">DATE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">as.Date</span><span class="p">(</span><span class="n">BEGIN_DATE</span><span class="p">),</span><span class="w">
+    </span><span class="n">DATE_MONTH</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">floor_date</span><span class="p">(</span><span class="n">DATE</span><span class="p">,</span><span class="w"> </span><span class="n">unit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"month"</span><span class="p">)</span><span class="w">
+  </span><span class="p">)</span><span class="w">
+
+</span><span class="n">tornado_df</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">tornado_df</span><span class="w"> </span><span class="o">%&gt;%</span><span class="w">
+  </span><span class="n">left_join</span><span class="p">(</span><span class="n">cpi_df</span><span class="p">,</span><span class="w"> </span><span class="n">by</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s2">"DATE_MONTH"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"date"</span><span class="p">))</span><span class="w">
+
+</span><span class="n">tornado_df</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">tornado_df</span><span class="w"> </span><span class="o">%&gt;%</span><span class="w">
+  </span><span class="n">mutate</span><span class="p">(</span><span class="w">
+    </span><span class="n">DAMAGE_PROPERTY_2025</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DAMAGE_PROPERTY_NUM</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">adj_factor</span><span class="p">,</span><span class="w">
+    </span><span class="n">DAMAGE_CROPS_2025</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">DAMAGE_CROPS_NUM</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">adj_factor</span><span class="p">,</span><span class="w">
+    </span><span class="n">DAMAGE_PROPERTY_2025_DOL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dollar</span><span class="p">(</span><span class="n">DAMAGE_PROPERTY_2025</span><span class="p">),</span><span class="w">
+    </span><span class="n">DAMAGE_CROPS_2025_DOL</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">dollar</span><span class="p">(</span><span class="n">DAMAGE_CROPS_2025</span><span class="p">)</span><span class="w">
+  </span><span class="p">)</span><span class="w">
+
+</span><span class="n">tornado_clean</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">tornado_df</span><span class="w"> </span><span class="o">%&gt;%</span><span class="w">
+  </span><span class="n">select</span><span class="p">(</span><span class="w">
+    </span><span class="n">DATE</span><span class="p">,</span><span class="w"> </span><span class="n">YEAR</span><span class="p">,</span><span class="w">
+    </span><span class="n">BEGIN_DATE</span><span class="p">,</span><span class="w"> </span><span class="n">END_DATE</span><span class="p">,</span><span class="w">
+    </span><span class="n">BEGIN_LAT</span><span class="p">,</span><span class="w"> </span><span class="n">BEGIN_LON</span><span class="p">,</span><span class="w">
+    </span><span class="n">END_LAT</span><span class="p">,</span><span class="w"> </span><span class="n">END_LON</span><span class="p">,</span><span class="w"> </span><span class="n">TOR_F_SCALE</span><span class="p">,</span><span class="w">
+    </span><span class="n">TOR_LENGTH</span><span class="p">,</span><span class="w"> </span><span class="n">TOR_WIDTH</span><span class="p">,</span><span class="w">
+    </span><span class="n">DEATHS_DIRECT</span><span class="p">,</span><span class="w"> </span><span class="n">INJURIES_DIRECT</span><span class="p">,</span><span class="w">
+    </span><span class="n">DAMAGE_PROPERTY_NUM</span><span class="p">,</span><span class="w"> </span><span class="n">DAMAGE_CROPS_NUM</span><span class="p">,</span><span class="w">
+    </span><span class="n">DAMAGE_PROPERTY_2025</span><span class="p">,</span><span class="w"> </span><span class="n">DAMAGE_CROPS_2025</span><span class="w">
+  </span><span class="p">)</span><span class="w"> </span><span class="o">%&gt;%</span><span class="w">
+  </span><span class="n">rename</span><span class="p">(</span><span class="w">
+    </span><span class="n">START_DATE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BEGIN_DATE</span><span class="p">,</span><span class="w">
+    </span><span class="n">END_DATE</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">END_DATE</span><span class="p">,</span><span class="w">
+    </span><span class="n">START_LAT</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">BEGIN_LAT</span><span class="p">,</span><span class="w">
+    </span><span class="n">START_LON</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">BEGIN_LON</span><span class="p">,</span><span class="w">
+    </span><span class="n">END_LAT</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">END_LAT</span><span class="p">,</span><span class="w">
+    </span><span class="n">END_LON</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">END_LON</span><span class="p">,</span><span class="w">
+    </span><span class="n">TORNADO_LENGTH</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TOR_LENGTH</span><span class="p">,</span><span class="w">
+    </span><span class="n">TORNADO_WIDTH</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">TOR_WIDTH</span><span class="p">,</span><span class="w">
+    </span><span class="n">DEATHS</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">DEATHS_DIRECT</span><span class="p">,</span><span class="w">
+    </span><span class="n">INJURIES</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INJURIES_DIRECT</span><span class="p">,</span><span class="w">
+    </span><span class="n">DAMAGE_PROPERTY</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DAMAGE_PROPERTY_NUM</span><span class="p">,</span><span class="w">
+    </span><span class="n">DAMAGE_CROPS</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">DAMAGE_CROPS_NUM</span><span class="p">,</span><span class="w">
+    </span><span class="n">DAMAGE_PROPERTY_2025_USD</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DAMAGE_PROPERTY_2025</span><span class="p">,</span><span class="w">
+    </span><span class="n">DAMAGE_CROPS_2025_USD</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">DAMAGE_CROPS_2025</span><span class="w">
+  </span><span class="p">)</span><span class="w"> </span><span class="o">%&gt;%</span><span class="w">
+  </span><span class="n">mutate</span><span class="p">(</span><span class="w">
+    </span><span class="n">DAMAGE_PROPERTY_2025_DOL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dollar</span><span class="p">(</span><span class="n">DAMAGE_PROPERTY_2025_USD</span><span class="p">),</span><span class="w">
+    </span><span class="n">DAMAGE_CROPS_2025_DOL</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">dollar</span><span class="p">(</span><span class="n">DAMAGE_CROPS_2025_USD</span><span class="p">)</span><span class="w">
+  </span><span class="p">)</span><span class="w"> </span><span class="o">%&gt;%</span><span class="w">
+  </span><span class="n">arrange</span><span class="p">(</span><span class="n">DATE</span><span class="p">)</span><span class="w">
+
+</span><span class="n">tornado_clean</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">tornado_clean</span><span class="w"> </span><span class="o">%&gt;%</span><span class="w">
+  </span><span class="n">mutate</span><span class="p">(</span><span class="w">
+    </span><span class="n">TOR_F_SCALE_NUM</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">as.numeric</span><span class="p">(</span><span class="n">str_extract</span><span class="p">(</span><span class="n">TOR_F_SCALE</span><span class="p">,</span><span class="w"> </span><span class="s2">"\\d+"</span><span class="p">))</span><span class="w">
+  </span><span class="p">)</span><span class="w">
+
+</span><span class="n">tail</span><span class="p">(</span><span class="n">tornado_clean</span><span class="p">,</span><span class="w"> </span><span class="m">1000</span><span class="p">)</span><span class="w">
+</span></code></pre></div></div>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code># A tibble: 1,000 × 20
+   DATE        YEAR START_DATE END_DATE   START_LAT START_LON END_LAT END_LON
+   &lt;date&gt;     &lt;dbl&gt; &lt;date&gt;     &lt;date&gt;         &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;
+ 1 2013-02-10  2013 2013-02-10 2013-02-10      31.5     -88.2    31.6   -88.1
+ 2 2013-02-10  2013 2013-02-10 2013-02-10      31.6     -88.1    31.6   -87.9
+ 3 2013-02-10  2013 2013-02-10 2013-02-10      31.6     -87.9    31.6   -87.8
+ 4 2013-03-18  2013 2013-03-18 2013-03-18      34.7     -87.5    34.7   -87.5
+ 5 2013-03-18  2013 2013-03-18 2013-03-18      34.2     -86.2    34.2   -86.1
+# ℹ 990 more rows
+# ℹ 12 more variables: TOR_F_SCALE &lt;chr&gt;, TORNADO_LENGTH &lt;dbl&gt;,
+#   TORNADO_WIDTH &lt;dbl&gt;, DEATHS &lt;dbl&gt;, INJURIES &lt;dbl&gt;, DAMAGE_PROPERTY &lt;dbl&gt;,
+#   DAMAGE_CROPS &lt;dbl&gt;, DAMAGE_PROPERTY_2025_USD &lt;dbl&gt;,
+#   DAMAGE_CROPS_2025_USD &lt;dbl&gt;, DAMAGE_PROPERTY_2025_DOL &lt;chr&gt;,
+#   DAMAGE_CROPS_2025_DOL &lt;chr&gt;, TOR_F_SCALE_NUM &lt;dbl&gt;
+</code></pre></div></div>
+
+<h3 id="exploratory-data-analysis">Exploratory data analysis</h3>
+
+<p>The following visualizations give a glimpse into the summary statistics of the data.</p>
+
+<h4 id="annual-damage-data-frame">Annual damage data frame</h4>
+
+<p>I created a data frame that displays the intensity variables of a given year, showing the year, total damages, amount of <em>recorded</em> tornadoes, and the mean intensity rating.</p>
+
+<div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">annual_damage</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">tornado_clean</span><span class="w"> </span><span class="o">%&gt;%</span><span class="w">
+  </span><span class="n">group_by</span><span class="p">(</span><span class="n">YEAR</span><span class="p">)</span><span class="w"> </span><span class="o">%&gt;%</span><span class="w">
+  </span><span class="n">summarise</span><span class="p">(</span><span class="w">
+    </span><span class="n">total_property_damage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="n">DAMAGE_PROPERTY_2025_USD</span><span class="p">,</span><span class="w"> </span><span class="n">na.rm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">),</span><span class="w">
+    </span><span class="n">total_crop_damage</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="n">DAMAGE_CROPS_2025_USD</span><span class="p">,</span><span class="w"> </span><span class="n">na.rm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">),</span><span class="w">
+    </span><span class="n">full_damage_cost</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="n">total_property_damage</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">total_crop_damage</span><span class="p">,</span><span class="w"> </span><span class="n">na.rm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">),</span><span class="w">
+    </span><span class="n">tornado_count</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="p">(),</span><span class="w">
+    </span><span class="n">mean_intensity</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="n">mean</span><span class="p">(</span><span class="n">TOR_F_SCALE_NUM</span><span class="p">,</span><span class="w"> </span><span class="n">na.rm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">)</span><span class="w">
+  </span><span class="p">)</span><span class="w">
+
+</span><span class="n">annual_damage</span><span class="w">
+</span></code></pre></div></div>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code># A tibble: 76 × 6
+    YEAR total_property_damage total_crop_damage full_damage_cost tornado_count
+   &lt;dbl&gt;                 &lt;dbl&gt;             &lt;dbl&gt;            &lt;dbl&gt;         &lt;int&gt;
+ 1  1950               377172.                 0          377172.             2
+ 2  1951               437649.                 0          437649.             5
+ 3  1952             66965434.                 0        66965434.            13
+ 4  1953             37313011.                 0        37313011.            22
+ 5  1954              7356486.                 0         7356486.            10
+# ℹ 66 more rows
+# ℹ 1 more variable: mean_intensity &lt;dbl&gt;
+</code></pre></div></div>
+
+<h4 id="time-trend-of-damage-costs">Time trend of damage costs</h4>
+
+<p>Annual total tornado damage costs. While most years are characterized by relatively modest losses, several extreme outliers are evident, most notably 2011, which stands out as an anomalously destructive year due to widespread and unusually intense tornado activity in Alabama and across the United States.</p>
+
+<div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">ggplot</span><span class="p">(</span><span class="n">annual_damage</span><span class="p">,</span><span class="w"> </span><span class="n">aes</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">YEAR</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">full_damage_cost</span><span class="p">))</span><span class="w"> </span><span class="o">+</span><span class="w">
+  </span><span class="n">geom_line</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w">
+  </span><span class="n">scale_y_continuous</span><span class="p">(</span><span class="n">labels</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dollar</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w">
+  </span><span class="n">coord_cartesian</span><span class="p">(</span><span class="n">ylim</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="m">2000000000</span><span class="p">))</span><span class="w"> </span><span class="o">+</span><span class="w">
+  </span><span class="n">labs</span><span class="p">(</span><span class="w">
+    </span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Annual Inflation-Adjusted Damage Costs from Tornadoes in Alabama"</span><span class="p">,</span><span class="w">
+    </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Year"</span><span class="p">,</span><span class="w">
+    </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Total Damage (2025 USD)"</span><span class="w">
+  </span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w">
+  </span><span class="n">theme_minimal</span><span class="p">()</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="damage-cost-distributions">Damage cost distributions</h4>
+
+<p>The distribution of damage cost ranges for each year is highly right-skewed, meaning only a few years experienced catastrophic damage amounts, while the majority of years had relatively low damage. To better visualize the distribution and support regression analysis, the damage values are also shown log-transformed, which reduces the influence of extreme outliers and allows for clearer comparison across typical years.</p>
+
+<div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">ggplot</span><span class="p">(</span><span class="n">annual_damage</span><span class="p">,</span><span class="w"> </span><span class="n">aes</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">full_damage_cost</span><span class="p">))</span><span class="w"> </span><span class="o">+</span><span class="w">
+  </span><span class="n">geom_histogram</span><span class="p">(</span><span class="n">bins</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">50</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w">
+  </span><span class="n">scale_x_continuous</span><span class="p">(</span><span class="n">labels</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dollar</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w">
+  </span><span class="n">labs</span><span class="p">(</span><span class="w">
+    </span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Distribution of Annual Tornado Damage"</span><span class="p">,</span><span class="w">
+    </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Annual Property Damage (2025 USD)"</span><span class="p">,</span><span class="w">
+    </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Count"</span><span class="w">
+  </span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w">
+  </span><span class="n">theme_minimal</span><span class="p">()</span><span class="w">
+
+</span><span class="n">ggplot</span><span class="p">(</span><span class="n">annual_damage</span><span class="p">,</span><span class="w"> </span><span class="n">aes</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">log</span><span class="p">(</span><span class="n">full_damage_cost</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span><span class="p">)))</span><span class="w"> </span><span class="o">+</span><span class="w">
+  </span><span class="n">geom_histogram</span><span class="p">(</span><span class="n">bins</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">40</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w">
+  </span><span class="n">labs</span><span class="p">(</span><span class="w">
+    </span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Log-Transformed Distribution of Annual Property Damage"</span><span class="p">,</span><span class="w">
+    </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Log(Property Damage + 1)"</span><span class="p">,</span><span class="w">
+    </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Count"</span><span class="w">
+  </span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w">
+  </span><span class="n">theme_minimal</span><span class="p">()</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="damage-by-rating">Damage by rating</h4>
+
+<p>The relationship between tornado rating and damage cost. Median damage generally increases with tornado intensity, but there is substantial overlap between categories. Lower-rated tornadoes occasionally produce high damage, often due to factors such as population density and infrastructure exposure, while not all high-intensity tornadoes result in extreme damage.</p>
+
+<div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">ggplot</span><span class="p">(</span><span class="n">tornado_clean</span><span class="w"> </span><span class="o">%&gt;%</span><span class="w"> </span><span class="n">filter</span><span class="p">(</span><span class="n">DAMAGE_PROPERTY_2025_USD</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">DAMAGE_CROPS_2025_USD</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m">0</span><span class="p">),</span><span class="w">
+       </span><span class="n">aes</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">factor</span><span class="p">(</span><span class="n">TOR_F_SCALE_NUM</span><span class="p">),</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DAMAGE_PROPERTY_2025_USD</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">DAMAGE_CROPS_2025_USD</span><span class="p">))</span><span class="w"> </span><span class="o">+</span><span class="w">
+  </span><span class="n">geom_boxplot</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w">
+  </span><span class="n">scale_y_log10</span><span class="p">(</span><span class="n">labels</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dollar</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w">
+  </span><span class="n">labs</span><span class="p">(</span><span class="w">
+    </span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Tornado Damage by F/EF Rating"</span><span class="p">,</span><span class="w">
+    </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"F / EF Rating"</span><span class="p">,</span><span class="w">
+    </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Property Damage (2025 USD, log scale)"</span><span class="w">
+  </span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w">
+  </span><span class="n">theme_minimal</span><span class="p">()</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Overall summary statistics:</p>
+
+<div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">annual_damage</span><span class="w"> </span><span class="o">%&gt;%</span><span class="w">
+  </span><span class="n">summarise</span><span class="p">(</span><span class="w">
+    </span><span class="n">mean_annual_damage</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">dollar</span><span class="p">(</span><span class="n">mean</span><span class="p">(</span><span class="n">full_damage_cost</span><span class="p">)),</span><span class="w">
+    </span><span class="n">median_annual_damage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dollar</span><span class="p">(</span><span class="n">median</span><span class="p">(</span><span class="n">full_damage_cost</span><span class="p">)),</span><span class="w">
+    </span><span class="n">max_annual_damage</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">dollar</span><span class="p">(</span><span class="nf">max</span><span class="p">(</span><span class="n">full_damage_cost</span><span class="p">)),</span><span class="w">
+    </span><span class="n">mean_tornadoes_per_year</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="n">mean</span><span class="p">(</span><span class="n">tornado_count</span><span class="p">),</span><span class="w"> </span><span class="m">1</span><span class="p">)</span><span class="w">
+  </span><span class="p">)</span><span class="w">
+</span></code></pre></div></div>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code># A tibble: 1 × 4
+  mean_annual_damage median_annual_damage max_annual_damage
+  &lt;chr&gt;              &lt;chr&gt;                &lt;chr&gt;
+1 $186,360,199       $22,861,223          $6,318,638,185
+# ℹ 1 more variable: mean_tornadoes_per_year &lt;dbl&gt;
+</code></pre></div></div>
+
+<h3 id="regression">Regression</h3>
+
+<p>To understand the relationship between tornado characteristics and economic impacts, I used a linear regression model to predict the logarithm of annual inflation-adjusted tornado damage in Alabama from 1950 to 2025. Independent variables included year, mean tornado intensity, and the total number of tornadoes per year. The model was statistically significant overall (p &lt; 0.001), explaining approximately 17% of the variation in annual damage. The results show that tornado frequency is indicative of damage increase — each additional tornado adds an estimated 2.8% increase in annual costs. Mean tornado intensity exhibited a positive but statistically insignificant relationship with damage.</p>
+
+<div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">annual_damage</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">annual_damage</span><span class="w"> </span><span class="o">%&gt;%</span><span class="w">
+  </span><span class="n">mutate</span><span class="p">(</span><span class="n">log_full_damage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">log</span><span class="p">(</span><span class="n">full_damage_cost</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span><span class="p">))</span><span class="w">
+
+</span><span class="n">model1</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">lm</span><span class="p">(</span><span class="w">
+  </span><span class="n">log_full_damage</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">YEAR</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">mean_intensity</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">tornado_count</span><span class="p">,</span><span class="w">
+  </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">annual_damage</span><span class="w">
+</span><span class="p">)</span><span class="w">
+
+</span><span class="n">summary</span><span class="p">(</span><span class="n">model1</span><span class="p">)</span><span class="w">
+</span></code></pre></div></div>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Call:
+lm(formula = log_full_damage ~ YEAR + mean_intensity + tornado_count,
+    data = annual_damage)
+
+Residuals:
+    Min      1Q  Median      3Q     Max
+-5.0781 -0.8708 -0.0940  1.1360  4.8632
+
+Coefficients:
+                Estimate Std. Error t value Pr(&gt;|t|)
+(Intercept)    84.466867  43.375446   1.947  0.05539 .
+YEAR           -0.035168   0.021632  -1.626  0.10837
+mean_intensity  0.789721   0.638536   1.237  0.22019
+tornado_count   0.027620   0.008666   3.187  0.00213 **
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 1.893 on 72 degrees of freedom
+Multiple R-squared:  0.2073, Adjusted R-squared:  0.1743
+F-statistic: 6.277 on 3 and 72 DF,  p-value: 0.0007617
+</code></pre></div></div>
+
+<h4 id="regression-visualizations">Regression visualizations</h4>
+
+<p>The first plot below shows observed vs. predicted values from the model, with both axes log-scaled to account for outlying years. The second shows the relationship between tornado count and log-adjusted damage costs, with a fitted regression line.</p>
+
+<div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">annual_damage</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">annual_damage</span><span class="w"> </span><span class="o">%&gt;%</span><span class="w">
+  </span><span class="n">mutate</span><span class="p">(</span><span class="w">
+    </span><span class="n">predicted_log_damage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">predict</span><span class="p">(</span><span class="w">
+      </span><span class="n">lm</span><span class="p">(</span><span class="n">log_full_damage</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">YEAR</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">mean_intensity</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">tornado_count</span><span class="p">,</span><span class="w">
+         </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">annual_damage</span><span class="p">)</span><span class="w">
+    </span><span class="p">),</span><span class="w">
+    </span><span class="n">predicted_damage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">exp</span><span class="p">(</span><span class="n">predicted_log_damage</span><span class="p">)</span><span class="w">
+  </span><span class="p">)</span><span class="w">
+
+</span><span class="n">ggplot</span><span class="p">(</span><span class="n">annual_damage</span><span class="p">,</span><span class="w"> </span><span class="n">aes</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">full_damage_cost</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">predicted_damage</span><span class="p">))</span><span class="w"> </span><span class="o">+</span><span class="w">
+  </span><span class="n">geom_point</span><span class="p">(</span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.7</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w">
+  </span><span class="n">scale_x_log10</span><span class="p">(</span><span class="n">labels</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dollar</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w">
+  </span><span class="n">scale_y_log10</span><span class="p">(</span><span class="n">labels</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dollar</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w">
+  </span><span class="n">geom_abline</span><span class="p">(</span><span class="n">slope</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">intercept</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="n">linetype</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"dashed"</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w">
+  </span><span class="n">labs</span><span class="p">(</span><span class="w">
+    </span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Observed vs. Predicted Annual Tornado Damage"</span><span class="p">,</span><span class="w">
+    </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Observed Damage (2025 USD, log scale)"</span><span class="p">,</span><span class="w">
+    </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Predicted Damage (2025 USD, log scale)"</span><span class="w">
+  </span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w">
+  </span><span class="n">theme_minimal</span><span class="p">()</span><span class="w">
+
+</span><span class="n">ggplot</span><span class="p">(</span><span class="n">annual_damage</span><span class="p">,</span><span class="w"> </span><span class="n">aes</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tornado_count</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">log_full_damage</span><span class="p">))</span><span class="w"> </span><span class="o">+</span><span class="w">
+  </span><span class="n">geom_point</span><span class="p">(</span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.6</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w">
+  </span><span class="n">geom_smooth</span><span class="p">(</span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"lm"</span><span class="p">,</span><span class="w"> </span><span class="n">se</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w">
+  </span><span class="n">labs</span><span class="p">(</span><span class="w">
+    </span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Relationship Between Tornado Frequency and Log Annual Damage"</span><span class="p">,</span><span class="w">
+    </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Number of Tornadoes per Year"</span><span class="p">,</span><span class="w">
+    </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Log Annual Damage (2025 USD)"</span><span class="w">
+  </span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w">
+  </span><span class="n">theme_minimal</span><span class="p">()</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="mann-kendall-test">Mann-Kendall test</h3>
+
+<p>After researching other climate and hydrology projects, I believed it would be beneficial to run a Mann-Kendall test to determine whether there is a monotonic trend in damage costs from tornadoes over time. Unlike linear regression, the MK test does not assume linearity and is not prone to outliers or extreme years.</p>
+
+<p>The plot below shows annual inflation-adjusted tornado damage on a log-adjusted scale, with a locally weighted smoothing curve — consistent with the Mann-Kendall test, which detects a weak but statistically significant decreasing monotonic trend (tau = –0.175, two-sided p-value = 0.026).</p>
+
+<div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">mk_test</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">MannKendall</span><span class="p">(</span><span class="n">annual_damage</span><span class="o">$</span><span class="n">log_full_damage</span><span class="p">)</span><span class="w">
+
+</span><span class="n">ggplot</span><span class="p">(</span><span class="n">annual_damage</span><span class="p">,</span><span class="w"> </span><span class="n">aes</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">YEAR</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">log_full_damage</span><span class="p">))</span><span class="w"> </span><span class="o">+</span><span class="w">
+  </span><span class="n">geom_point</span><span class="p">(</span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.7</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w">
+  </span><span class="n">geom_smooth</span><span class="p">(</span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"loess"</span><span class="p">,</span><span class="w"> </span><span class="n">se</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w">
+  </span><span class="n">labs</span><span class="p">(</span><span class="w">
+    </span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Long-Term Trend in Log-Adjusted Annual Tornado Damage"</span><span class="p">,</span><span class="w">
+    </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Year"</span><span class="p">,</span><span class="w">
+    </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Log Annual Damage (2025 USD)"</span><span class="w">
+  </span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w">
+  </span><span class="n">theme_minimal</span><span class="p">()</span><span class="w">
+
+</span><span class="n">mk_test</span><span class="w">
+</span></code></pre></div></div>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>tau = -0.175, 2-sided pvalue = 0.025815
+</code></pre></div></div>
+
+<h4 id="interpretation">Interpretation</h4>
+
+<p>The tau value measures the strength and direction of a trend by comparing the relative ordering of values over time. The negative value tells us that a decrease in annual damage slightly outnumbers increases across the study period, while the small magnitude reflects a weak trend rather than a steep decline.</p>
+
+<p>These results suggest that long-term economic impacts from tornadoes in Alabama are not characterized by increasing inflation-adjusted damages over time. While climate change may influence the atmospheric conditions associated with severe storms, the observed damage patterns are likely due to the combined effects of improved forecasting, warning systems, building practices, and emergency response.</p>
+
+<h3 id="geospatial-visualization">Geospatial visualization</h3>
+
+<p>NOAA storm event data provides the starting and ending latitude and longitude for a given tornado, which offered a natural opportunity to create a spatial visualization of tornadic impact on Alabama.</p>
+
+<p>I integrated a GIS component by converting tornado start and end coordinates into spatial line features representing tornado paths. These features were generated in R using the <code class="language-plaintext highlighter-rouge">sf</code> package and published to ArcGIS Online as a hosted feature layer.</p>
+
+<p>The published web application can be found <a href="https://umich.maps.arcgis.com/apps/instant/interactivelegend/index.html?appid=664a29cd8bf74ed798dc1dc6ada1d566">here</a>, and as a PDF in the project repository.</p>
+
+<div class="language-r highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">tornado_clean_filtered</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">tornado_clean</span><span class="w"> </span><span class="o">%&gt;%</span><span class="w">
+  </span><span class="n">filter</span><span class="p">(</span><span class="o">!</span><span class="nf">is.na</span><span class="p">(</span><span class="n">START_LAT</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="o">!</span><span class="nf">is.na</span><span class="p">(</span><span class="n">START_LON</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="w">
+         </span><span class="o">!</span><span class="nf">is.na</span><span class="p">(</span><span class="n">END_LAT</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="o">!</span><span class="nf">is.na</span><span class="p">(</span><span class="n">END_LON</span><span class="p">))</span><span class="w">
+
+</span><span class="n">tornado_paths</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">tornado_clean_filtered</span><span class="w"> </span><span class="o">%&gt;%</span><span class="w">
+  </span><span class="n">rowwise</span><span class="p">()</span><span class="w"> </span><span class="o">%&gt;%</span><span class="w">
+  </span><span class="n">mutate</span><span class="p">(</span><span class="w">
+    </span><span class="n">geometry</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span><span class="w">
+      </span><span class="n">st_linestring</span><span class="p">(</span><span class="w">
+        </span><span class="n">matrix</span><span class="p">(</span><span class="w">
+          </span><span class="nf">c</span><span class="p">(</span><span class="n">START_LON</span><span class="p">,</span><span class="w"> </span><span class="n">START_LAT</span><span class="p">,</span><span class="w">
+            </span><span class="n">END_LON</span><span class="p">,</span><span class="w">   </span><span class="n">END_LAT</span><span class="p">),</span><span class="w">
+          </span><span class="n">ncol</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w">
+          </span><span class="n">byrow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="w">
+        </span><span class="p">)</span><span class="w">
+      </span><span class="p">)</span><span class="w">
+    </span><span class="p">)</span><span class="w">
+  </span><span class="p">)</span><span class="w"> </span><span class="o">%&gt;%</span><span class="w">
+  </span><span class="n">st_as_sf</span><span class="p">(</span><span class="n">crs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">4326</span><span class="p">)</span><span class="w">
+
+</span><span class="n">print</span><span class="p">(</span><span class="n">tornado_paths</span><span class="p">)</span><span class="w">
+</span></code></pre></div></div>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Simple feature collection with 2783 features and 20 fields
+Geometry type: LINESTRING
+Dimension:     XY
+Bounding box:  xmin: -88.469 ymin: 30.23 xmax: -84.9419 ymax: 35.02
+Geodetic CRS:  WGS 84
+</code></pre></div></div>
+
+<h2 id="concluding-thoughts">Concluding Thoughts</h2>
+
+<p>This project applied data-driven methods to evaluate long-term trends in inflation-adjusted tornado damage in Alabama from 1950 to 2025. By integrating historical tornado records with Consumer Price Index data and aggregating individual events to annual summaries, I hoped to determine whether economic impacts from tornadoes have increased over time.</p>
+
+<p>The summary statistics and visualizations showed that tornado damage is extremely skewed by a few years, with a small number of years accounting for a majority of total losses. These skews motivated me to use log transformations to deliver a more comparable analysis across the study period.</p>
+
+<p>The regression model results indicate that annual tornado damage is more associated with event frequency than with intensity or year alone. These findings were reinforced by the Mann-Kendall trend test, which detected a weak but statistically significant decreasing monotonic trend in log-adjusted damage.</p>
+
+<p>These findings highlight the distinction between hazard and impact. Economic damage is not solely a function of storm strength, but also of where tornadoes occur relative to population centers, infrastructure density, land use, and built environment vulnerability.</p>
+
+<h3 id="future-directions">Future directions</h3>
+
+<p>This study opens several directions for future research: expanding the scope beyond a single state to examine regional or national patterns, incorporating geospatial variables such as population density and proximity to critical infrastructure, and moving from annual aggregation to event-level spatial modeling for finer-scale analysis of how tornado paths intersect with vulnerable areas.</p>
+
+  </div>
+
+  
+  <p class="note"><a href="https://github.com/owenwiddis/Alabama-Tornado-Analysis" target="_blank" rel="noreferrer">View project repository on GitHub ↗</a></p>
+  
+  
+</article>
+
+    </main>
+
+    <footer class="wrap"><span>© 2026 Owen Widdis</span><span class="footer-links"><a href="mailto:walkerwiddis@gmail.com">walkerwiddis@gmail.com</a><a class="social-link " href="https://github.com/owenwiddis" target="_blank" rel="noreferrer" aria-label="GitHub"><img src="/assets/icons/github-mark-2.png" alt="" /></a><a class="social-link " href="https://www.linkedin.com/in/owen-widdis-041470220/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><img src="/assets/icons/linkedin-mark-p-500-1.png" alt="" /></a></span></footer>
+    <script>
+      document.documentElement.classList.add('js');
+      document.addEventListener('DOMContentLoaded', function () {
+        var sel = '.intro > *, .section, .section--stacked, .about-section, .thumb-group, .thumb-card, .edu-list li, .exp-list li, .project-page > *';
+        var imgSel = '.intro img, .about-portrait, .about-polaroid, .about-bento img, .about-split img';
+        var els = document.querySelectorAll(sel + ',' + imgSel);
+        if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('is-in'); }); return; }
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+        els.forEach(function (e, i) {
+          e.classList.add(e.matches(imgSel) ? 'reveal-img' : 'reveal');
+          e.style.setProperty('--d', ((i % 4) * 0.05) + 's');
+          io.observe(e);
+        });
+      });
+    </script>
+    <button class="to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+    <script>
+      (function () {
+        var b = document.querySelector('.to-top');
+        function t() { b.classList.toggle('is-visible', window.scrollY > 500); }
+        window.addEventListener('scroll', t, { passive: true }); t();
+        b.addEventListener('click', function () {
+          var r = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.scrollTo({ top: 0, behavior: r ? 'auto' : 'smooth' });
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Environmental data, GIS, and research." />
+    <title>Terrain and Viewshed Analysis of Gable Mountain | Owen Widdis</title>
+    <link rel="icon" type="image/png" href="/assets/owen-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header wrap">
+      <a class="brand" href="/" aria-label="Owen Widdis home"><img class="brand-mark" src="/assets/owen-logo.png" alt="" /> Owen Widdis</a>
+      <nav aria-label="Primary navigation">
+        <a href="/projects.html">Projects</a>
+        <a href="/about.html">About</a>
+        <a href="/assets/resume.pdf" target="_blank" rel="noreferrer">Résumé</a>
+        <a href="mailto:walkerwiddis@gmail.com">Contact</a>
+      </nav>
+    </header>
+
+    <main class="wrap">
+      <article class="project-page">
+  <a class="back-link" href="/projects.html">← All projects</a>
+  <p class="project-kind">GIS · Terrain / viewshed</p>
+  <h1>Terrain and Viewshed Analysis of Gable Mountain</h1>
+  <p class="lead">Building a TIN from contour and stream data, then running six viewshed analyses to determine visibility across Gable Mountain, Glacier National Park.</p>
+
+  
+  <a class="project-hero-link" href="/assets/covers/gable-viewshed.png" target="_blank" rel="noopener">
+    <img class="project-hero" src="/assets/covers/gable-viewshed.png" alt="Terrain and Viewshed Analysis of Gable Mountain map" />
+  </a>
+  
+
+  <div class="metadata">
+    <b>When</b><span>EAS 531, Winter 2026</span>
+    <b>Tools</b><span>ArcGIS Pro · 3D Analyst · TIN · Viewshed analysis · 3D visualization</span>
+    <b>Role</b><span>Coursework, EAS 531 Principles of GIS</span>
+  </div>
+
+  <div class="prose project-body">
+    <h2 id="objective">Objective</h2>
+
+<p>Build a triangulated irregular network (TIN) terrain model of the Gable Mountain quadrangle in Glacier National Park, then use that model — alongside the source DEM — to determine what’s actually visible from six different observation points scattered across the landscape. The lab paired two different terrain data structures (TIN and raster DEM) against the same real question: line-of-sight visibility across mountainous terrain.</p>
+
+<h2 id="how-mass-points-and-hard-breaklines-build-a-tin">How mass points and hard breaklines build a TIN</h2>
+
+<p>Mass points and hard breaklines carry different roles in constructing a TIN. Mass points — in this case, elevation values pulled from the contour lines — capture the elevation of the terrain surface and become the actual vertices of the TIN’s triangles. Hard breaklines are linear features that also carry elevation, but represent abrupt, discontinuous changes in the surface rather than smooth variation — the streams data served this role here, ensuring the TIN’s triangulation respects a real discontinuity in the terrain rather than smoothing over it. Mass points define <em>where</em> the triangle corners sit; hard breaklines define the edges the model isn’t allowed to interpolate across. Together they let the TIN reflect both the general shape of the terrain and the sharp features embedded in it.</p>
+
+<p><strong>Two other features that would benefit from being represented as breaklines: roads and buildings.</strong> A road climbing a mountainside is often engineered with a slope that doesn’t match the natural terrain around it — without a hard breakline, the interpolation would smooth across that engineered grade as if it were natural ground, effectively erasing the road’s actual shape from the model. Buildings have the same problem in miniature: without a hard edge, a TIN would blend the sharp vertical jump between ground level and a rooftop’s mass points into a gradual slope, when in reality that transition is close to instantaneous. In both cases, the hard breakline prevents the model from inventing a smooth transition where the real world has an abrupt one — which matters directly for anything relying on accurate slope, drainage flow, or line-of-sight calculations downstream.</p>
+
+<h2 id="viewshed-results">Viewshed results</h2>
+
+<p>Running the Viewshed tool against each of the six observation points, using the DEM with earth curvature corrections enabled, produced a few clear answers:</p>
+
+<ul>
+  <li><strong>Viewpoint 4 is not visible from viewpoint 2.</strong></li>
+  <li><strong>Viewpoint 4 has the largest visible viewshed</strong> of the six — it sits on an elevated part of the mountain, which tracks with the result; more elevation generally means more unobstructed sightline across the surrounding terrain.</li>
+</ul>
+
+<p><strong>Surface features like trees are not factored into this viewshed calculation.</strong> The <code class="language-plaintext highlighter-rouge">gablemtn</code> input is a DEM (Digital Elevation Model), which represents only the bare shape of the ground — it has no information about what’s sitting on top of it. To account for vegetation, buildings, or other surface obstructions, the analysis would need to run against a DSM (Digital Surface Model) instead, which does capture surface features. Getting that kind of data typically means remote sensing — LiDAR being the standard source for a DSM with enough resolution to represent individual trees or structures.</p>
+
+<h2 id="why-go-3d-at-all">Why go 3D at all</h2>
+
+<p><strong>A 3D view of a surface makes spatial relationships legible in a way a flat DEM can’t.</strong> A DEM displays elevation as color or shading — technically complete information, but humans are naturally worse at parsing multi-dimensional relationships when they’re compressed into a 2D representation. Rendering the same terrain in 3D makes things like slope, ridgelines, and line-of-sight obstructions immediately apparent in a way that takes real interpretive effort to extract from a flat, color-coded elevation map.</p>
+
+<p>That said, <strong>3D display isn’t strictly better</strong> — it can actively hinder interpretation once multiple data layers are involved. Stacking several layers onto a 3D surface clutters the view and makes it harder to distinguish boundaries or individual features cleanly. There’s also an unavoidable framing problem: a 3D scene is usually presented from one fixed viewing angle, especially in a static map output, and whatever angle gets chosen will hide some part of the terrain from the reader — a tradeoff a flat, top-down 2D map simply doesn’t have to make.</p>
+
+  </div>
+
+  
+  
+</article>
+
+    </main>
+
+    <footer class="wrap"><span>© 2026 Owen Widdis</span><span class="footer-links"><a href="mailto:walkerwiddis@gmail.com">walkerwiddis@gmail.com</a><a class="social-link " href="https://github.com/owenwiddis" target="_blank" rel="noreferrer" aria-label="GitHub"><img src="/assets/icons/github-mark-2.png" alt="" /></a><a class="social-link " href="https://www.linkedin.com/in/owen-widdis-041470220/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><img src="/assets/icons/linkedin-mark-p-500-1.png" alt="" /></a></span></footer>
+    <script>
+      document.documentElement.classList.add('js');
+      document.addEventListener('DOMContentLoaded', function () {
+        var sel = '.intro > *, .section, .section--stacked, .about-section, .thumb-group, .thumb-card, .edu-list li, .exp-list li, .project-page > *';
+        var imgSel = '.intro img, .about-portrait, .about-polaroid, .about-bento img, .about-split img';
+        var els = document.querySelectorAll(sel + ',' + imgSel);
+        if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('is-in'); }); return; }
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+        els.forEach(function (e, i) {
+          e.classList.add(e.matches(imgSel) ? 'reveal-img' : 'reveal');
+          e.style.setProperty('--d', ((i % 4) * 0.05) + 's');
+          io.observe(e);
+        });
+      });
+    </script>
+    <button class="to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+    <script>
+      (function () {
+        var b = document.querySelector('.to-top');
+        function t() { b.classList.toggle('is-visible', window.scrollY > 500); }
+        window.addEventListener('scroll', t, { passive: true }); t();
+        b.addEventListener('click', function () {
+          var r = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.scrollTo({ top: 0, behavior: r ? 'auto' : 'smooth' });
+        });
+      })();
+    </script>
+  </body>
+</html>

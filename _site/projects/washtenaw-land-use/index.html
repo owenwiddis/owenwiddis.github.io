@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Environmental data, GIS, and research." />
+    <title>Land Use, Roads, and Population Distribution in Washtenaw County | Owen Widdis</title>
+    <link rel="icon" type="image/png" href="/assets/owen-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header wrap">
+      <a class="brand" href="/" aria-label="Owen Widdis home"><img class="brand-mark" src="/assets/owen-logo.png" alt="" /> Owen Widdis</a>
+      <nav aria-label="Primary navigation">
+        <a href="/projects.html">Projects</a>
+        <a href="/about.html">About</a>
+        <a href="/assets/resume.pdf" target="_blank" rel="noreferrer">Résumé</a>
+        <a href="mailto:walkerwiddis@gmail.com">Contact</a>
+      </nav>
+    </header>
+
+    <main class="wrap">
+      <article class="project-page">
+  <a class="back-link" href="/projects.html">← All projects</a>
+  <p class="project-kind">GIS · Cartographic design</p>
+  <h1>Land Use, Roads, and Population Distribution in Washtenaw County</h1>
+  <p class="lead">A general reference map of Washtenaw County built around a specific cartographic problem: making land use, population, and roads all legible at once without any one layer drowning out the others.</p>
+
+  
+  <a class="project-hero-link" href="/assets/covers/washtenaw-land-use.png" target="_blank" rel="noopener">
+    <img class="project-hero" src="/assets/covers/washtenaw-land-use.png" alt="Land Use, Roads, and Population Distribution in Washtenaw County map" />
+  </a>
+  
+
+  <div class="metadata">
+    <b>When</b><span>EAS 531, Winter 2026</span>
+    <b>Tools</b><span>ArcGIS Pro · Graduated symbols · Natural Breaks classification</span>
+    <b>Role</b><span>Coursework, EAS 531 Principles of GIS</span>
+  </div>
+
+  <div class="prose project-body">
+    <h2 id="objective">Objective</h2>
+
+<p>Build a general reference map of Washtenaw County, Michigan showing land use, transportation, and population centers together, with land use given slightly more visual weight than the other two layers. The map needed to work as a reference document — legible at the full extent of the county, not a zoomed-in look at any one place — while still making population and roads readable on top of it.</p>
+
+<h2 id="color-and-symbology-decisions">Color and symbology decisions</h2>
+
+<p>Land use, population, and roads are three fundamentally different kinds of data, and treating them the same way visually would make the map unreadable. The choice came down to which of color’s three components — hue, value, and saturation — to vary for which layer.</p>
+
+<p>Hue is the angle on the color wheel; saturation is how colorful a color is; value is how much white or black is mixed in. Holding value constant and varying hue is the right move for <em>categorical</em> data with no inherent order — land use classes are a good example, since agricultural, forest, and urban/residential aren’t points on a scale, they’re just different things. Varying hue while keeping value steady keeps every category feeling equally weighted.</p>
+
+<p>Holding hue constant and varying value, by contrast, is the move for data that has magnitude — population density, elevation, anything where “more” and “less” matter. That’s a natural fit for a choropleth, but it’s also part of why population in this map is handled with graduated point symbols instead of color: size does the same job value would, without competing against the land-use hues underneath it.</p>
+
+<p>In practice: land use got a full, distinct hue palette (blues for water, greens for forest types, tans and oranges for agriculture, grays for developed land) with no outlines, since land use is a gradient across the landscape without hard edges. Roads got a restrained two-tone scheme by classification (highways vs. county roads) so they’d read as connective tissue without competing with the land-use fill. Population got graduated red circles sized by 1990 population, which put location and magnitude in the same symbol without needing a second color channel.</p>
+
+<h2 id="classifying-the-population-data">Classifying the population data</h2>
+
+<p>ArcGIS defaults to Natural Breaks (Jenks) for graduated symbols, but the assignment called for comparing that against Equal Interval and Quantile before choosing. I ended up sticking with Natural Breaks, using 4 classes.</p>
+
+<p>The difference is entirely about where the method decides to draw the lines. Equal Interval was a poor fit here — Washtenaw’s population values are heavily skewed toward a few large towns, so evenly-spaced breaks pushed almost every place into just two categories, collapsing most of the real variation. Quantile was somewhat better, but it forces an equal <em>count</em> of places into each class regardless of the actual value gaps, which meant most of the population range still got crushed into the top bin. Natural Breaks instead looks for the actual gaps in the data and draws boundaries there, which produced a distribution of symbol sizes that matched what the underlying numbers actually looked like — Ann Arbor and Ypsilanti visibly larger than Chelsea or Dexter, in proportion to their real population difference, rather than being arbitrarily grouped together or split apart.</p>
+
+<p>Classification method isn’t a cosmetic choice. A general reference map is trying to represent reality as it is, and the wrong method can flatten or exaggerate differences that are actually there — which matters more the more consequential the map’s audience or use case is.</p>
+
+  </div>
+
+  
+  
+</article>
+
+    </main>
+
+    <footer class="wrap"><span>© 2026 Owen Widdis</span><span class="footer-links"><a href="mailto:walkerwiddis@gmail.com">walkerwiddis@gmail.com</a><a class="social-link " href="https://github.com/owenwiddis" target="_blank" rel="noreferrer" aria-label="GitHub"><img src="/assets/icons/github-mark-2.png" alt="" /></a><a class="social-link " href="https://www.linkedin.com/in/owen-widdis-041470220/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><img src="/assets/icons/linkedin-mark-p-500-1.png" alt="" /></a></span></footer>
+    <script>
+      document.documentElement.classList.add('js');
+      document.addEventListener('DOMContentLoaded', function () {
+        var sel = '.intro > *, .section, .section--stacked, .about-section, .thumb-group, .thumb-card, .edu-list li, .exp-list li, .project-page > *';
+        var imgSel = '.intro img, .about-portrait, .about-polaroid, .about-bento img, .about-split img';
+        var els = document.querySelectorAll(sel + ',' + imgSel);
+        if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('is-in'); }); return; }
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+        els.forEach(function (e, i) {
+          e.classList.add(e.matches(imgSel) ? 'reveal-img' : 'reveal');
+          e.style.setProperty('--d', ((i % 4) * 0.05) + 's');
+          io.observe(e);
+        });
+      });
+    </script>
+    <button class="to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+    <script>
+      (function () {
+        var b = document.querySelector('.to-top');
+        function t() { b.classList.toggle('is-visible', window.scrollY > 500); }
+        window.addEventListener('scroll', t, { passive: true }); t();
+        b.addEventListener('click', function () {
+          var r = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.scrollTo({ top: 0, behavior: r ? 'auto' : 'smooth' });
+        });
+      })();
+    </script>
+  </body>
+</html>

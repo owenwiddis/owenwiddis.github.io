@@ -1,0 +1,12 @@
+{% assign p = include.p %}
+<a class="thumb-card" href="{{ p.url | relative_url }}">
+  <div class="thumb-card__media{% unless p.cover %} thumb-card__media--fallback{% endunless %}">
+    {% if p.cover %}<img class="thumb-card__cover" src="{{ p.cover | relative_url }}" alt="" />{% elsif p.year %}<span class="thumb-card__year">{{ p.year }}</span>{% endif %}
+  </div>
+  <h3>{{ p.title }}</h3>
+  <p>{{ p.summary }}</p>
+  <p class="thumb-meta">{{ p.categoryLabel }}{% if p.year %} • {{ p.year }}{% endif %}</p>
+  {% if p.tools %}
+  <ul class="tag-row">{% for t in p.tools limit: 3 %}<li>{{ t }}</li>{% endfor %}</ul>
+  {% endif %}
+</a>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Environmental data, GIS, and research." />
+    <title>Bloomunity: Community Garden App Concept | Owen Widdis</title>
+    <link rel="icon" type="image/png" href="/assets/owen-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header wrap">
+      <a class="brand" href="/" aria-label="Owen Widdis home"><img class="brand-mark" src="/assets/owen-logo.png" alt="" /> Owen Widdis</a>
+      <nav aria-label="Primary navigation">
+        <a href="/projects.html">Projects</a>
+        <a href="/about.html">About</a>
+        <a href="/assets/resume.pdf" target="_blank" rel="noreferrer">Résumé</a>
+        <a href="mailto:walkerwiddis@gmail.com">Contact</a>
+      </nav>
+    </header>
+
+    <main class="wrap">
+      <article class="project-page">
+  <a class="back-link" href="/projects.html">← All projects</a>
+  <p class="project-kind">UX design · Community systems</p>
+  <h1>Bloomunity: Community Garden App Concept</h1>
+  <p class="lead">An interactive mobile prototype for community gardeners to coordinate, share resources, and grow together.</p>
+
+  
+  <a class="project-hero-link" href="/assets/covers/bloomunity.png" target="_blank" rel="noopener">
+    <img class="project-hero" src="/assets/covers/bloomunity.png" alt="Bloomunity: Community Garden App Concept map" />
+  </a>
+  
+
+  <div class="metadata">
+    <b>When</b><span>MSU, 2023–2024</span>
+    <b>Tools</b><span>Figma · Prototyping</span>
+    <b>Role</b><span>UX design, prototyping</span>
+  </div>
+
+  <div class="prose project-body">
+    <p>A mobile app concept for coordinating a community garden — plot assignments, shared tasks, and the low-stakes local coordination that usually happens over a group text instead.</p>
+
+<p>Designed and prototyped the core flows in Figma, focused on making shared responsibility legible without adding friction to something meant to stay casual and communal.</p>
+
+  </div>
+
+  
+  
+  <p class="note"><a href="https://owenwiddis.github.io/bloomunity.html" target="_blank" rel="noreferrer">View interactive prototype ↗</a></p>
+  
+</article>
+
+    </main>
+
+    <footer class="wrap"><span>© 2026 Owen Widdis</span><span class="footer-links"><a href="mailto:walkerwiddis@gmail.com">walkerwiddis@gmail.com</a><a class="social-link " href="https://github.com/owenwiddis" target="_blank" rel="noreferrer" aria-label="GitHub"><img src="/assets/icons/github-mark-2.png" alt="" /></a><a class="social-link " href="https://www.linkedin.com/in/owen-widdis-041470220/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><img src="/assets/icons/linkedin-mark-p-500-1.png" alt="" /></a></span></footer>
+    <script>
+      document.documentElement.classList.add('js');
+      document.addEventListener('DOMContentLoaded', function () {
+        var sel = '.intro > *, .section, .section--stacked, .about-section, .thumb-group, .thumb-card, .edu-list li, .exp-list li, .project-page > *';
+        var imgSel = '.intro img, .about-portrait, .about-polaroid, .about-bento img, .about-split img';
+        var els = document.querySelectorAll(sel + ',' + imgSel);
+        if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('is-in'); }); return; }
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+        els.forEach(function (e, i) {
+          e.classList.add(e.matches(imgSel) ? 'reveal-img' : 'reveal');
+          e.style.setProperty('--d', ((i % 4) * 0.05) + 's');
+          io.observe(e);
+        });
+      });
+    </script>
+    <button class="to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+    <script>
+      (function () {
+        var b = document.querySelector('.to-top');
+        function t() { b.classList.toggle('is-visible', window.scrollY > 500); }
+        window.addEventListener('scroll', t, { passive: true }); t();
+        b.addEventListener('click', function () {
+          var r = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.scrollTo({ top: 0, behavior: r ? 'auto' : 'smooth' });
+        });
+      })();
+    </script>
+  </body>
+</html>

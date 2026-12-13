@@ -1,0 +1,34 @@
+---
+layout: default
+title: Projects
+description: "GIS and environmental data projects by Owen Widdis."
+---
+<div class="about-blobs" aria-hidden="true"><span class="blob blob-1"></span><span class="blob blob-2"></span><span class="blob blob-3"></span><span class="blob blob-4"></span><span class="blob blob-5"></span><span class="blob blob-6"></span><span class="blob blob-7"></span><span class="blob blob-8"></span></div>
+<section class="page-title page-title--big">
+  <h1>Projects</h1>
+</section>
+
+<div class="thumb-archive">
+  <section class="thumb-group">
+    <h2>Highlights</h2>
+    <div class="big3-grid">
+      {% assign big3 = site.projects | where: "section", "big3" | sort: "order" %}
+      {% for p in big3 %}
+      {% include project-card.html p=p %}
+      {% endfor %}
+    </div>
+  </section>
+
+  {% assign all_asc = site.projects | sort: "sort_key" %}
+  {% assign all_items = all_asc | reverse %}
+  <section class="thumb-group">
+    <h2>All projects</h2>
+    <div class="thumb-grid">
+      {% for p in all_items %}
+      {% if p.section == "gis" or p.section == "si" %}
+      {% include project-card.html p=p %}
+      {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+</div>

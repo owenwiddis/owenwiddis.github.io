@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Environmental data, GIS, and research." />
+    <title>Stinchfield Woods: Data Creation, Topology, and Georeferencing | Owen Widdis</title>
+    <link rel="icon" type="image/png" href="/assets/owen-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header wrap">
+      <a class="brand" href="/" aria-label="Owen Widdis home"><img class="brand-mark" src="/assets/owen-logo.png" alt="" /> Owen Widdis</a>
+      <nav aria-label="Primary navigation">
+        <a href="/projects.html">Projects</a>
+        <a href="/about.html">About</a>
+        <a href="/assets/resume.pdf" target="_blank" rel="noreferrer">Résumé</a>
+        <a href="mailto:walkerwiddis@gmail.com">Contact</a>
+      </nav>
+    </header>
+
+    <main class="wrap">
+      <article class="project-page">
+  <a class="back-link" href="/projects.html">← All projects</a>
+  <p class="project-kind">GIS · Data creation</p>
+  <h1>Stinchfield Woods: Data Creation, Topology, and Georeferencing</h1>
+  <p class="lead">Building a topologically validated land-cover and trail dataset for Stinchfield Woods from scratch — heads-up digitizing off an aerial photo, then georeferencing a hand-drawn trail map to make it usable.</p>
+
+  
+  <a class="project-hero-link" href="/assets/covers/stinchfield-landcover.png" target="_blank" rel="noopener">
+    <img class="project-hero" src="/assets/covers/stinchfield-landcover.png" alt="Stinchfield Woods: Data Creation, Topology, and Georeferencing map" />
+  </a>
+  
+
+  <div class="metadata">
+    <b>When</b><span>EAS 531, Winter 2026</span>
+    <b>Tools</b><span>ArcGIS Pro · Topology rules · Heads-up digitizing · Georeferencing</span>
+    <b>Role</b><span>Coursework, EAS 531 Principles of GIS</span>
+  </div>
+
+  <div class="prose project-body">
+    <h2 id="objective">Objective</h2>
+
+<p>The Nature Conservancy needed a usable GIS dataset of Stinchfield Woods — land cover and trails — for a project they’re starting on the property. Nothing existed yet, so the job was to build it: create a topologically validated geodatabase, digitize land-cover polygons directly off an aerial photo, and pull a trail network out of a rough hand-drawn map by georeferencing it to match existing road data.</p>
+
+<h2 id="topology-rules">Topology rules</h2>
+
+<p>Two topology rules were applied to the land-cover polygons: <strong>must not have gaps</strong> and <strong>must not overlap</strong>.</p>
+
+<p>The overlap rule exists to prevent two polygons in the same feature class from claiming the same physical space. Without it, a dataset can end up with genuinely ambiguous geography — two different land-cover polygons both covering the same patch of ground, with no way to know which one reflects the “true” boundary in the real world. That kind of error typically comes from imprecise digitizing, especially when tracing adjacent polygons separately instead of using a shared-edge tool.</p>
+
+<p>More broadly, skipping topology validation on polygonal data has real downstream consequences. Inaccurate or unclear borders between adjacent features is one — if two polygons overlap, there’s no definitive boundary, which undermines anything built on top of the data later (area calculations, adjacency analysis, visual interpretation). Gaps are the other: an unintentional gap between polygons leaves a hole in the data with no assigned value at all, which silently breaks any analysis that assumes full coverage of the study area.</p>
+
+<p>For the trail data specifically — lines rather than polygons — I’d apply different rules than the ones used here. <strong>Must not overlap with</strong> would help keep trail geometry distinct from property or restricted-area boundaries, so trails don’t get digitized as crossing into space they shouldn’t. <strong>Must not intersect or touch interior</strong> fits the nature of a trail network: trails are meant to be continuous point-to-point paths, and a segment crossing through the interior of another trail segment would represent a real inconsistency in what’s supposed to be a simple connected network.</p>
+
+<h2 id="georeferencing-and-rmse">Georeferencing and RMSE</h2>
+
+<p>The trail network didn’t exist as GIS data — it existed as a hand-drawn map from a PhD student who knew the property, scanned into an image with no spatial reference at all, just rows and columns of pixels. Georeferencing was the process of anchoring that image to real coordinates by matching identifiable points (road intersections) on the scanned image to the same points on the existing <code class="language-plaintext highlighter-rouge">stinch_roads</code> layer, which does have a known projection.</p>
+
+<p>RMSE (root mean square error) measures the average distance between the transformation’s predicted point locations and their actual target locations — effectively the standard deviation of the residuals, where a residual is the gap between where a control point <em>should</em> land and where it actually does. In a georeferencing context, RMSE tells you, in real-world units (meters here), how far off the fit is on average. It’s the direct measure of how positionally accurate the georeferenced image ends up being — critical to report alongside the resulting trail data, since anyone using it downstream needs to know how much spatial error is baked in before treating trail locations as precise.</p>
+
+<h2 id="questions-for-the-nature-conservancy">Questions for the Nature Conservancy</h2>
+
+<p>Before finalizing the map, I’d want to ask the project team two things: <strong>What is the purpose of this map, and who’s the intended audience?</strong> and <strong>Are there specific features within Stinchfield Woods they’d want highlighted?</strong></p>
+
+<p>The audience question would shape the most decisions. If the map is meant for public use, I’d lean toward a simpler, more generalized design that foregrounds the trail network and keeps land-cover categories easy to scan at a glance. The second question would determine what gets emphasized rather than just included — if there’s a specific area under consideration for restoration or maintenance, that’s the detail the map needs to make legible, since the map’s real value comes from being a working asset for whatever the Conservancy is actually trying to do with the property, not just a general-purpose reference.</p>
+
+  </div>
+
+  
+  
+</article>
+
+    </main>
+
+    <footer class="wrap"><span>© 2026 Owen Widdis</span><span class="footer-links"><a href="mailto:walkerwiddis@gmail.com">walkerwiddis@gmail.com</a><a class="social-link " href="https://github.com/owenwiddis" target="_blank" rel="noreferrer" aria-label="GitHub"><img src="/assets/icons/github-mark-2.png" alt="" /></a><a class="social-link " href="https://www.linkedin.com/in/owen-widdis-041470220/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><img src="/assets/icons/linkedin-mark-p-500-1.png" alt="" /></a></span></footer>
+    <script>
+      document.documentElement.classList.add('js');
+      document.addEventListener('DOMContentLoaded', function () {
+        var sel = '.intro > *, .section, .section--stacked, .about-section, .thumb-group, .thumb-card, .edu-list li, .exp-list li, .project-page > *';
+        var imgSel = '.intro img, .about-portrait, .about-polaroid, .about-bento img, .about-split img';
+        var els = document.querySelectorAll(sel + ',' + imgSel);
+        if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('is-in'); }); return; }
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+        els.forEach(function (e, i) {
+          e.classList.add(e.matches(imgSel) ? 'reveal-img' : 'reveal');
+          e.style.setProperty('--d', ((i % 4) * 0.05) + 's');
+          io.observe(e);
+        });
+      });
+    </script>
+    <button class="to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+    <script>
+      (function () {
+        var b = document.querySelector('.to-top');
+        function t() { b.classList.toggle('is-visible', window.scrollY > 500); }
+        window.addEventListener('scroll', t, { passive: true }); t();
+        b.addEventListener('click', function () {
+          var r = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.scrollTo({ top: 0, behavior: r ? 'auto' : 'smooth' });
+        });
+      })();
+    </script>
+  </body>
+</html>

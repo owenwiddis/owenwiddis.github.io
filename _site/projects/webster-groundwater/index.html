@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Environmental data, GIS, and research." />
+    <title>Groundwater Contamination Risk Analysis of Webster Township | Owen Widdis</title>
+    <link rel="icon" type="image/png" href="/assets/owen-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header wrap">
+      <a class="brand" href="/" aria-label="Owen Widdis home"><img class="brand-mark" src="/assets/owen-logo.png" alt="" /> Owen Widdis</a>
+      <nav aria-label="Primary navigation">
+        <a href="/projects.html">Projects</a>
+        <a href="/about.html">About</a>
+        <a href="/assets/resume.pdf" target="_blank" rel="noreferrer">Résumé</a>
+        <a href="mailto:walkerwiddis@gmail.com">Contact</a>
+      </nav>
+    </header>
+
+    <main class="wrap">
+      <article class="project-page">
+  <a class="back-link" href="/projects.html">← All projects</a>
+  <p class="project-kind">GIS · Environmental risk</p>
+  <h1>Groundwater Contamination Risk Analysis of Webster Township</h1>
+  <p class="lead">A weighted raster overlay combining soil texture, elevation variability, and proximity to water into a single contamination risk index for Webster Township.</p>
+
+  
+  <a class="project-hero-link" href="/assets/covers/webster-groundwater.png" target="_blank" rel="noopener">
+    <img class="project-hero" src="/assets/covers/webster-groundwater.png" alt="Groundwater Contamination Risk Analysis of Webster Township map" />
+  </a>
+  
+
+  <div class="metadata">
+    <b>When</b><span>EAS 531, Winter 2026</span>
+    <b>Tools</b><span>ArcGIS Pro · Spatial Analyst · Raster overlay · Focal statistics · Distance accumulation</span>
+    <b>Role</b><span>Coursework, EAS 531 Principles of GIS</span>
+  </div>
+
+  <div class="prose project-body">
+    <h2 id="objective">Objective</h2>
+
+<p>Identify areas of Webster Township most vulnerable to surface and groundwater contamination by building a raster-based risk index. The index combines three spatially continuous variables that each independently affect contamination risk: soil texture (percent sand, which governs percolation rate), elevation variability (a proxy for slope steepness, which affects lateral water movement), and proximity to surface water (which determines how much movement is needed for contaminated water to reach a stream, wetland, or lake).</p>
+
+<h2 id="method">Method</h2>
+
+<p>Each variable started as vector or raster source data and had to be converted into a common raster format before it could be combined:</p>
+
+<ul>
+  <li><strong>Soil texture</strong>: joined the soils feature class to a look-up table on <code class="language-plaintext highlighter-rouge">SURFTEX</code> to translate nominal soil-type names into <code class="language-plaintext highlighter-rouge">PERSAND</code> (percent sand) values, then rasterized that field into <code class="language-plaintext highlighter-rouge">soilsGrid</code>.</li>
+  <li><strong>Proximity to water</strong>: rasterized streams and water/wetland land-use polygons separately, reclassified them into binary layers, unioned them together with a Boolean OR, and ran a Euclidean distance accumulation to produce a continuous distance-to-water grid.</li>
+  <li><strong>Elevation variability</strong>: ran Focal Statistics on the DEM with a 3×3 neighborhood and a Range statistic, producing a grid where each cell’s value reflects how much elevation varies among its immediate neighbors — a proxy for local steepness.</li>
+</ul>
+
+<p>All three grids were then stretched to a common 0–100 scale so they could be meaningfully combined, and the proximity-to-water grid was inverted (100 minus the stretched value) so that higher values consistently meant higher risk across all three layers, rather than mixing “higher = riskier” and “higher = safer” scales in the same overlay.</p>
+
+<h2 id="nodata-vs-zero">NoData vs. zero</h2>
+
+<p><code class="language-plaintext highlighter-rouge">NoData</code> in a raster grid represents the absence of any assigned value for a cell — it’s used when a cell simply shouldn’t carry any data at all. A cell value of <code class="language-plaintext highlighter-rouge">0</code>, by contrast, is a real, valid numerical value that participates in calculations like any other number.</p>
+
+<p>That distinction matters directly for grid analysis: <code class="language-plaintext highlighter-rouge">NoData</code> cells are excluded from analytical calculations entirely, while <code class="language-plaintext highlighter-rouge">0</code> cells are treated as legitimate data points and factored in. This is exactly why the stream raster needed to be reclassified before use — when streams are first converted from vector to raster, every non-stream cell comes out as <code class="language-plaintext highlighter-rouge">NoData</code> rather than <code class="language-plaintext highlighter-rouge">0</code>. Left that way, combining the stream grid with another raster would propagate <code class="language-plaintext highlighter-rouge">NoData</code> into every one of those cells in the output, silently erasing information regardless of what the other layer’s values were at that location.</p>
+
+<p><code class="language-plaintext highlighter-rouge">NoData</code> cells play a specific role in Euclidean Distance calculations too: distance is calculated <em>to</em> the nearest source cell, and <code class="language-plaintext highlighter-rouge">NoData</code> cells are never treated as valid source cells. In this lab, that meant deliberately reclassifying the water-features grid so non-water cells were <code class="language-plaintext highlighter-rouge">NoData</code> (not <code class="language-plaintext highlighter-rouge">0</code>) — making them the destinations that distance gets measured <em>to</em>, rather than starting points distance gets measured <em>from</em>.</p>
+
+<h2 id="weighting-the-composite-index">Weighting the composite index</h2>
+
+<p>The baseline weighting given in the lab was 40% soil, 20% elevation, 40% proximity to water. For the alternative weighting, I used:</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>0.1 * soil_stre + 0.8 * DEM_stre + 0.1 * NearWetGrid
+</code></pre></div></div>
+
+<p>Pushing elevation variability up to 80% of the index visibly changed the output — the contour-like pattern from the DEM became dominant in the resulting risk surface. Conceptually, I wanted to see how far a single dominant risk factor would skew the final grid. It did make that effect obvious, but the result was less balanced than I expected going in: with soil and proximity-to-water both compressed to 10% each, it became difficult to see either of their contributions in the final map at all. That’s a useful negative result in its own way — it shows how easily a composite index can end up effectively measuring just one input, even when the formula nominally includes three, if the weights aren’t chosen carefully.</p>
+
+  </div>
+
+  
+  
+</article>
+
+    </main>
+
+    <footer class="wrap"><span>© 2026 Owen Widdis</span><span class="footer-links"><a href="mailto:walkerwiddis@gmail.com">walkerwiddis@gmail.com</a><a class="social-link " href="https://github.com/owenwiddis" target="_blank" rel="noreferrer" aria-label="GitHub"><img src="/assets/icons/github-mark-2.png" alt="" /></a><a class="social-link " href="https://www.linkedin.com/in/owen-widdis-041470220/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><img src="/assets/icons/linkedin-mark-p-500-1.png" alt="" /></a></span></footer>
+    <script>
+      document.documentElement.classList.add('js');
+      document.addEventListener('DOMContentLoaded', function () {
+        var sel = '.intro > *, .section, .section--stacked, .about-section, .thumb-group, .thumb-card, .edu-list li, .exp-list li, .project-page > *';
+        var imgSel = '.intro img, .about-portrait, .about-polaroid, .about-bento img, .about-split img';
+        var els = document.querySelectorAll(sel + ',' + imgSel);
+        if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('is-in'); }); return; }
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+        els.forEach(function (e, i) {
+          e.classList.add(e.matches(imgSel) ? 'reveal-img' : 'reveal');
+          e.style.setProperty('--d', ((i % 4) * 0.05) + 's');
+          io.observe(e);
+        });
+      });
+    </script>
+    <button class="to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+    <script>
+      (function () {
+        var b = document.querySelector('.to-top');
+        function t() { b.classList.toggle('is-visible', window.scrollY > 500); }
+        window.addEventListener('scroll', t, { passive: true }); t();
+        b.addEventListener('click', function () {
+          var r = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.scrollTo({ top: 0, behavior: r ? 'auto' : 'smooth' });
+        });
+      })();
+    </script>
+  </body>
+</html>

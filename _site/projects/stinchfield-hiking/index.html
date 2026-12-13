@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Environmental data, GIS, and research." />
+    <title>Stinchfield Woods Hiking Map | Owen Widdis</title>
+    <link rel="icon" type="image/png" href="/assets/owen-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header wrap">
+      <a class="brand" href="/" aria-label="Owen Widdis home"><img class="brand-mark" src="/assets/owen-logo.png" alt="" /> Owen Widdis</a>
+      <nav aria-label="Primary navigation">
+        <a href="/projects.html">Projects</a>
+        <a href="/about.html">About</a>
+        <a href="/assets/resume.pdf" target="_blank" rel="noreferrer">Résumé</a>
+        <a href="mailto:walkerwiddis@gmail.com">Contact</a>
+      </nav>
+    </header>
+
+    <main class="wrap">
+      <article class="project-page">
+  <a class="back-link" href="/projects.html">← All projects</a>
+  <p class="project-kind">GIS · Cartography / QGIS</p>
+  <h1>Stinchfield Woods Hiking Map</h1>
+  <p class="lead">First real project in QGIS — joining land-cover codes to their names, running zonal statistics against a DEM, and building a hiking map with an elevation inset, as a hands-on comparison to a semester of ArcGIS Pro.</p>
+
+  
+  <a class="project-hero-link" href="/assets/covers/stinchfield-hiking.png" target="_blank" rel="noopener">
+    <img class="project-hero" src="/assets/covers/stinchfield-hiking.png" alt="Stinchfield Woods Hiking Map map" />
+  </a>
+  
+
+  <div class="metadata">
+    <b>When</b><span>EAS 531, Winter 2026</span>
+    <b>Tools</b><span>QGIS · Zonal statistics · Vector/raster clipping · Table joins</span>
+    <b>Role</b><span>Coursework, EAS 531 Principles of GIS</span>
+  </div>
+
+  <div class="prose project-body">
+    <h2 id="objective">Objective</h2>
+
+<p>Move the same Stinchfield Woods property from ArcGIS Pro into QGIS — an open-source alternative that doesn’t require an institutional license — and use it to answer a real question about the property using an actual analysis pipeline: clip land-cover and elevation data down to the property boundary, join a classification-code table to get readable land-cover names, run zonal statistics to pull elevation values per polygon, and build a finished hiking map with an elevation inset.</p>
+
+<h2 id="largest-polygon-by-land-cover">Largest polygon by land cover</h2>
+
+<p>After joining the Michigan LCLU classification table to the clipped land-cover layer and calculating polygon area in hectares, the largest single polygon within the Stinchfield Woods property is <strong>Broadleaf Forest, at 131.650 hectares</strong> — by a clear margin the dominant single patch on the property.</p>
+
+<h2 id="elevation-by-land-cover">Elevation by land cover</h2>
+
+<p>Running Zonal Statistics against the property DEM, keyed to each land-cover polygon, surfaces a different kind of pattern: <strong>the polygon with the lowest mean elevation is Mixed Coniferous Forest</strong>, with a minimum of 265.136 m, a mean of 266.566 m, and a maximum of 268.091 m. The tight spread between min and max (under 3 meters) suggests this particular polygon sits in a fairly flat low-lying area rather than spanning a slope — consistent with mixed coniferous stands often occupying lower, wetter ground on this kind of property.</p>
+
+<h2 id="arcgis-pro-vs-qgis">ArcGIS Pro vs. QGIS</h2>
+
+<p>Between the two, I prefer ArcGIS Pro — but QGIS is worth learning regardless, especially since Esri licensing goes away after graduation. Plenty of organizations don’t pay for the Esri license at all and rely on QGIS as their primary GIS software, so it’s not really optional knowledge.</p>
+
+<p>The biggest difference I noticed is the interface: ArcPro’s is cleaner and more polished, and the overall user experience felt more enjoyable throughout the lab. Functionally, the most noticeable gap showed up in the map layout workflow — ArcPro caches layout content in memory, which meant I had to explicitly lock layers before adding the DEM, something that tripped me up at first. There’s a real tradeoff there: not needing a separate map frame for every layout view is convenient, but it also means the layout doesn’t live-update as the main map changes, unlike QGIS’s more direct connection between project and layout. Neither approach is strictly better — it’s a different set of defaults to learn, and having used both now makes me more confident I could pick up whichever one a given job or organization actually uses.</p>
+
+  </div>
+
+  
+  
+</article>
+
+    </main>
+
+    <footer class="wrap"><span>© 2026 Owen Widdis</span><span class="footer-links"><a href="mailto:walkerwiddis@gmail.com">walkerwiddis@gmail.com</a><a class="social-link " href="https://github.com/owenwiddis" target="_blank" rel="noreferrer" aria-label="GitHub"><img src="/assets/icons/github-mark-2.png" alt="" /></a><a class="social-link " href="https://www.linkedin.com/in/owen-widdis-041470220/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><img src="/assets/icons/linkedin-mark-p-500-1.png" alt="" /></a></span></footer>
+    <script>
+      document.documentElement.classList.add('js');
+      document.addEventListener('DOMContentLoaded', function () {
+        var sel = '.intro > *, .section, .section--stacked, .about-section, .thumb-group, .thumb-card, .edu-list li, .exp-list li, .project-page > *';
+        var imgSel = '.intro img, .about-portrait, .about-polaroid, .about-bento img, .about-split img';
+        var els = document.querySelectorAll(sel + ',' + imgSel);
+        if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('is-in'); }); return; }
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+        els.forEach(function (e, i) {
+          e.classList.add(e.matches(imgSel) ? 'reveal-img' : 'reveal');
+          e.style.setProperty('--d', ((i % 4) * 0.05) + 's');
+          io.observe(e);
+        });
+      });
+    </script>
+    <button class="to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+    <script>
+      (function () {
+        var b = document.querySelector('.to-top');
+        function t() { b.classList.toggle('is-visible', window.scrollY > 500); }
+        window.addEventListener('scroll', t, { passive: true }); t();
+        b.addEventListener('click', function () {
+          var r = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.scrollTo({ top: 0, behavior: r ? 'auto' : 'smooth' });
+        });
+      })();
+    </script>
+  </body>
+</html>

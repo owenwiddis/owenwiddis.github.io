@@ -1,0 +1,42 @@
+# Experience shown on the About page, newest first.
+# logo: file in assets/ (e.g. /assets/logos/acme.png). Leave blank to show initials instead.
+# tone: um | msu | light  (tile background; use light for logos that are dark or colored)
+- org: UM School for Environment and Sustainability
+  place: Ann Arbor, MI
+  role: Research Assistant, Conservation & Coexistence Research Group
+  dates: Jun 2025 – Present
+  desc: Labeled 4+ million frames of tiger behavior and evaluate AI models that detect wildlife in video.
+  logo: /assets/icons/um-block-m.png
+  tone: um
+- org: UM School for Environment and Sustainability
+  place: Ann Arbor, MI
+  role: Website Administrator, Conservation & Coexistence Research Group
+  dates: Dec 2025 – Present
+  desc: Led the redesign and migration of the lab's website.
+  logo: /assets/icons/um-block-m.png
+  tone: um
+- org: Michigan Medicine
+  place: Ann Arbor, MI
+  role: Retail Associate, University Hospital Friends Gift Shop
+  dates: Oct 2025 – Present
+  logo: /assets/logos/michigan-medicine.png
+  tone: light
+- org: Supino Pizzeria
+  place: Detroit, MI
+  role: Kitchen Staff
+  dates: Sep 2024 – Aug 2025, May – Aug 2021
+  logo: /assets/logos/supino.png
+  tone: light
+- org: MSU College of Arts & Letters
+  place: East Lansing, MI
+  role: UI/UX Design and Research, Website Development and Management Intern
+  dates: Jun 2022 – Aug 2024
+  desc: Maintained content across WordPress sites and led a college-wide WCAG accessibility audit.
+  logo: /assets/icons/msu-spartan.png
+  tone: msu
+- org: Panera Bread
+  place: Grosse Pointe, MI
+  role: Delivery Driver and Kitchen Staff
+  dates: Jul 2020 – Jan 2021
+  logo: /assets/logos/panera.png
+  tone: light

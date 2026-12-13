@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Environmental data, GIS, and research." />
+    <title>MSU Department of Theatre Accessibility Audit | Owen Widdis</title>
+    <link rel="icon" type="image/png" href="/assets/owen-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header wrap">
+      <a class="brand" href="/" aria-label="Owen Widdis home"><img class="brand-mark" src="/assets/owen-logo.png" alt="" /> Owen Widdis</a>
+      <nav aria-label="Primary navigation">
+        <a href="/projects.html">Projects</a>
+        <a href="/about.html">About</a>
+        <a href="/assets/resume.pdf" target="_blank" rel="noreferrer">Résumé</a>
+        <a href="mailto:walkerwiddis@gmail.com">Contact</a>
+      </nav>
+    </header>
+
+    <main class="wrap">
+      <article class="project-page">
+  <a class="back-link" href="/projects.html">← All projects</a>
+  <p class="project-kind">UX research · Accessibility</p>
+  <h1>MSU Department of Theatre Accessibility Audit</h1>
+  <p class="lead">A full WCAG accessibility audit and remediation across the college's website ecosystem.</p>
+
+  
+  <a class="project-hero-link" href="/assets/covers/spartan-accessibility-thing-p-500.png" target="_blank" rel="noopener">
+    <img class="project-hero" src="/assets/covers/spartan-accessibility-thing-p-500.png" alt="MSU Department of Theatre Accessibility Audit map" />
+  </a>
+  
+
+  <div class="metadata">
+    <b>When</b><span>June 2022 – August 2024</span>
+    <b>Tools</b><span>WCAG standards · Auditing · WordPress CMS</span>
+    <b>Role</b><span>UI/UX Design and Research Intern, MSU College of Arts & Letters</span>
+  </div>
+
+  <div class="prose project-body">
+    <p>A comprehensive accessibility audit of the MSU Department of Theatre’s website, extended into a remediation effort across the entire College of Arts &amp; Letters website ecosystem — dozens of academic sites on a shared WordPress CMS.</p>
+
+<p>Audited pages against WCAG standards, documenting where contrast, semantic structure, alt text, and keyboard navigation fell short, then remediated the issues and raised the baseline across the broader site ecosystem.</p>
+
+<h2 id="process">Process</h2>
+
+<p>With the scope of our site being quite large, auditing every single page would be unrealistic in a manageable time frame. Fortunately, pages are built from templates shared across all sites within our scope, so finding accessibility issues within those site-wide templates allowed for site-wide remediation. I audited the pages for <a href="https://theatre.msu.edu/">MSU’s Theatre Department</a> that received the most user traffic and the pages that seemed hardest to navigate:</p>
+
+<ul>
+  <li><a href="https://theatre.msu.edu/">MSU Department of Theatre Homepage</a></li>
+  <li><a href="https://theatre.msu.edu/faculty-and-staff/">Faculty and Staff</a></li>
+  <li><a href="https://theatre.msu.edu/sct-2/">Summer Circle Theatre</a></li>
+  <li>2022–2023 Season (now archived)</li>
+  <li><a href="https://theatre.msu.edu/nml/">New Musical Laboratory</a></li>
+  <li><a href="https://theatre.msu.edu/facilities/">Facilities</a></li>
+</ul>
+
+<p>Severity standards were based on <a href="https://webaccess.msu.edu/tools/Prioritization_Guidance">Michigan State University’s Accessibility Severity Scale</a>:</p>
+
+<ul>
+  <li><strong>Level 4, Blocker</strong> — prevents access to core processes or many secondary processes; causes harm or significant discomfort.</li>
+  <li><strong>Level 3, Critical</strong> — prevents access to some secondary processes; makes it difficult to access core processes or many secondary processes.</li>
+  <li><strong>Level 2, Major</strong> — makes it inconvenient to access core processes or many secondary processes.</li>
+  <li><strong>Level 1, Minor</strong> — makes it inconvenient to access isolated processes.</li>
+  <li><strong>Level 0, Lesser</strong> — a usability observation.</li>
+</ul>
+
+<p><img src="https://owenwiddis.github.io/images/access-1.png" alt="Snippet from the Excel document used to perform the audit" />
+<em>Snippet from the Excel document I used to perform the audit.</em></p>
+
+<p>I was tasked with developing a workflow and process for auditing these sites within the given timeframe. I ultimately opted to record and compare data in an Excel spreadsheet: each page had its own section, tested against each WCAG 2.0 Level AA guideline. Each guideline was recorded as pass or fail, with a severity rating and thorough notes describing the issue. This process was based on the workflow established by the initial audit conducted by MSU’s Civil Rights Department.</p>
+
+<h2 id="findings-and-remediation">Findings and Remediation</h2>
+
+<p>This audit revealed multiple issues within the global site templates as well as the individual sites. Severity varied quite a bit, as did how easily each issue could be fixed — some could be resolved very quickly, while others opened the door to more complicated projects. For example, <a href="https://www.w3.org/TR/UNDERSTANDING-WCAG20/ensure-compat-parses.html">WCAG Guideline 4.1.1</a>, on parsing, requires that all HTML and CSS code be valid. Running the site’s code through a validator turned up many errors in both, pointing to a much deeper underlying issue with the system that couldn’t be easily remediated.</p>
+
+<p>The majority of issues, though, traced back to the templated header present across every site in the ecosystem. While testing WCAG Guideline 2.4.7, I found that keyboard-tab focus was very unclear and difficult to follow. I diagnosed this as an issue with the responsive design: the keyboard could tab into the mobile menu even when that menu wasn’t being displayed. This affected keyboard navigation directly, and also degraded screen-reader effectiveness, since it would read out the hidden mobile-menu items along with everything else. It was a critical issue, capable of causing real confusion and frustration for users — and because it lived in the shared header template, fixing it once resolved the problem across the entire site ecosystem at once.</p>
+
+<p><img src="https://owenwiddis.github.io/images/validator-1.png" alt="HTML Validator results for the Department of Theatre homepage" />
+<em><a href="https://validator.w3.org/">HTML Validator</a> results for the Department of Theatre homepage.</em></p>
+
+<h2 id="design-philosophy-and-takeaways">Design Philosophy and Takeaways</h2>
+
+<p>Accessibility matters to me both as a designer and as a person. Making sure that what I design, build, and create is available to anyone who wants to engage with it is an integral part of who I am — I’ve always loved creating things and sharing them with the world. When I began studying User Experience Design, I became aware of how inaccessible most of our digital and physical world actually is for a lot of people. Being able to play a part in making that world more accessible is something I’m honored to do.</p>
+
+<p>Getting to work on and make real changes to a website that many people interact with daily was a genuinely valuable experience, and I look forward to doing similar work on other applications and interfaces going forward.</p>
+
+  </div>
+
+  
+  
+</article>
+
+    </main>
+
+    <footer class="wrap"><span>© 2026 Owen Widdis</span><span class="footer-links"><a href="mailto:walkerwiddis@gmail.com">walkerwiddis@gmail.com</a><a class="social-link " href="https://github.com/owenwiddis" target="_blank" rel="noreferrer" aria-label="GitHub"><img src="/assets/icons/github-mark-2.png" alt="" /></a><a class="social-link " href="https://www.linkedin.com/in/owen-widdis-041470220/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><img src="/assets/icons/linkedin-mark-p-500-1.png" alt="" /></a></span></footer>
+    <script>
+      document.documentElement.classList.add('js');
+      document.addEventListener('DOMContentLoaded', function () {
+        var sel = '.intro > *, .section, .section--stacked, .about-section, .thumb-group, .thumb-card, .edu-list li, .exp-list li, .project-page > *';
+        var imgSel = '.intro img, .about-portrait, .about-polaroid, .about-bento img, .about-split img';
+        var els = document.querySelectorAll(sel + ',' + imgSel);
+        if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('is-in'); }); return; }
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+        els.forEach(function (e, i) {
+          e.classList.add(e.matches(imgSel) ? 'reveal-img' : 'reveal');
+          e.style.setProperty('--d', ((i % 4) * 0.05) + 's');
+          io.observe(e);
+        });
+      });
+    </script>
+    <button class="to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+    <script>
+      (function () {
+        var b = document.querySelector('.to-top');
+        function t() { b.classList.toggle('is-visible', window.scrollY > 500); }
+        window.addEventListener('scroll', t, { passive: true }); t();
+        b.addEventListener('click', function () {
+          var r = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.scrollTo({ top: 0, behavior: r ? 'auto' : 'smooth' });
+        });
+      })();
+    </script>
+  </body>
+</html>

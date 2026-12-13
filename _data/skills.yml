@@ -1,0 +1,35 @@
+# Relevant skills shown on the homepage.
+# To add a logo: drop the image in assets/logos/ and set `logo:` to its file name.
+# Leave `logo:` out and the skill shows as a text tile.
+- group: GIS & spatial
+  items:
+    - name: ArcGIS Pro
+      logo: arcgis.png
+    - name: QGIS
+      logo: qgis.png
+    - name: GeoDa
+      logo: geoda.png
+- group: Data & analysis
+  items:
+    - name: Python
+      logo: python.png
+    - name: R
+      logo: r.png
+    - name: SQL
+      logo: sql.png
+    - name: C++
+      logo: cpp.png
+- group: Web & design
+  items:
+    - name: HTML / CSS / JS
+      logo: web.png
+    - name: WordPress
+      logo: wordpress.png
+    - name: Webflow
+      logo: webflow.png
+    - name: Git
+      logo: git.png
+    - name: Figma
+      logo: figma.png
+    - name: Adobe Suite
+      logo: adobe.png

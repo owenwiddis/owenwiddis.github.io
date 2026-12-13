@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Environmental data, GIS, and research." />
+    <title>Land Cover of Mill Creek Watershed (2001 vs. 2011) | Owen Widdis</title>
+    <link rel="icon" type="image/png" href="/assets/owen-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header wrap">
+      <a class="brand" href="/" aria-label="Owen Widdis home"><img class="brand-mark" src="/assets/owen-logo.png" alt="" /> Owen Widdis</a>
+      <nav aria-label="Primary navigation">
+        <a href="/projects.html">Projects</a>
+        <a href="/about.html">About</a>
+        <a href="/assets/resume.pdf" target="_blank" rel="noreferrer">Résumé</a>
+        <a href="mailto:walkerwiddis@gmail.com">Contact</a>
+      </nav>
+    </header>
+
+    <main class="wrap">
+      <article class="project-page">
+  <a class="back-link" href="/projects.html">← All projects</a>
+  <p class="project-kind">GIS · Change detection / watersheds</p>
+  <h1>Land Cover of Mill Creek Watershed (2001 vs. 2011)</h1>
+  <p class="lead">Clip, buffer, union, and intersect operations chained together to quantify a decade of land-cover change across a Huron River tributary watershed — at the watershed level, the riparian buffer, and the sub-basin level.</p>
+
+  
+  <a class="project-hero-link" href="/assets/covers/mill-creek.png" target="_blank" rel="noopener">
+    <img class="project-hero" src="/assets/covers/mill-creek.png" alt="Land Cover of Mill Creek Watershed (2001 vs. 2011) map" />
+  </a>
+  
+
+  <div class="metadata">
+    <b>When</b><span>EAS 531, Winter 2026</span>
+    <b>Tools</b><span>ArcGIS Pro · Clip, Buffer, Union, Intersect, Dissolve · Excel</span>
+    <b>Role</b><span>Coursework, EAS 531 Principles of GIS</span>
+  </div>
+
+  <div class="prose project-body">
+    <h2 id="objective">Objective</h2>
+
+<p>Mill Creek is a tributary of the Huron River running through western Washtenaw County. Land-cover change in a watershed — agricultural expansion, development, loss of forest or wetland — has direct downstream effects on stream ecology, so this lab used NLCD land-cover data from 2001 and 2011 to quantify exactly how the watershed changed over that decade, at three different scales: the full watershed, a 100-meter riparian buffer around the creek itself, and each of the five regional sub-basins individually.</p>
+
+<h2 id="clip-union-intersect-and-dissolve">Clip, Union, Intersect, and Dissolve</h2>
+
+<p>Four overlay operations did most of the work in this lab, and it’s worth being precise about what each one actually does to both the spatial and attribute data of the layers involved:</p>
+
+<p><strong>Clip</strong> trims one feature class down to the boundary of another. It changes the spatial extent of the input layer — cutting away anything outside the clip boundary — but doesn’t add any new attributes; the output keeps the same attribute schema as the input, just with fewer or partial features.</p>
+
+<p><strong>Dissolve</strong> merges features that share a common attribute value into a single feature, removing the boundaries between them. Spatially, this collapses many polygons into fewer (or one); on the attribute side, it can aggregate numeric fields (sum, mean, etc.) across the merged features, but everything not explicitly aggregated is dropped from the output.</p>
+
+<p><strong>Intersect</strong> overlays two feature classes and keeps only the geometry that falls within both — spatially, input features get split wherever they cross the intersect layer’s boundaries, and only the overlapping portions survive. On the attribute side, this is the one that fuses information: every output feature carries the combined attributes of both input layers, which is what makes it possible to ask questions like “how much agricultural land is in each sub-basin” in a single query.</p>
+
+<p><strong>Union</strong> is similar to Intersect but keeps everything from both inputs rather than only the overlap — all polygons from both layers are retained in the output, split along each other’s boundaries, each carrying the combined attribute set. Where Intersect narrows to the shared area, Union preserves the full extent of both layers.</p>
+
+<p><em>Reference: ESRI. ArcGIS Pro tool reference — Pairwise Clip, Pairwise Dissolve, Union, Pairwise Intersect. https://pro.arcgis.com/en/pro-app/latest/tool-reference/analysis/</em></p>
+
+<h2 id="watershed-wide-change-20012011">Watershed-wide change, 2001–2011</h2>
+
+<p>Units throughout are square feet. Without being told this directly, the units are found in the layer’s spatial reference — checking the coordinate system of the clipped land-cover feature classes shows the projection’s linear unit.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Land Cover</th>
+      <th>2001 acres</th>
+      <th>2011 acres</th>
+      <th>% Change</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Agriculture</td>
+      <td>47,477</td>
+      <td>46,952</td>
+      <td>-1.08%</td>
+    </tr>
+    <tr>
+      <td>Development</td>
+      <td>10,972</td>
+      <td>11,502</td>
+      <td>+4.83%</td>
+    </tr>
+    <tr>
+      <td>Forest</td>
+      <td>16,720</td>
+      <td>16,643</td>
+      <td>-0.46%</td>
+    </tr>
+    <tr>
+      <td>Non-Forested Vegetation</td>
+      <td>461</td>
+      <td>506</td>
+      <td>+9.76%</td>
+    </tr>
+    <tr>
+      <td>Water</td>
+      <td>1,546</td>
+      <td>1,580</td>
+      <td>-2.20%</td>
+    </tr>
+    <tr>
+      <td>Wetland</td>
+      <td>14,907</td>
+      <td>14,890</td>
+      <td>-0.11%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The pattern here is developmental growth at the expense of natural land cover. Development increased by nearly 5% over the decade while agriculture, forest, and wetland all declined. Non-Forested Vegetation grew by the largest margin of any category — proportionally larger even than development — which is a plausible signal of logging or land being cleared in preparation for further development rather than a category shift with an obvious natural cause.</p>
+
+<h2 id="the-riparian-buffer">The riparian buffer</h2>
+
+<p>Restricting the same land-cover comparison to a 100-meter buffer around Mill Creek itself — the zone most directly connected to the stream’s ecological health — shows agriculture as the dominant land cover in both years, but a smaller and slightly different pattern of change than the watershed as a whole:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Land Cover</th>
+      <th>2001 acres</th>
+      <th>2011 acres</th>
+      <th>% Change</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Agriculture</td>
+      <td>3,829</td>
+      <td>3,801</td>
+      <td>-0.73%</td>
+    </tr>
+    <tr>
+      <td>Development</td>
+      <td>1,019</td>
+      <td>1,054</td>
+      <td>+3.4%</td>
+    </tr>
+    <tr>
+      <td>Forest</td>
+      <td>1,104</td>
+      <td>1,095</td>
+      <td>-0.75%</td>
+    </tr>
+    <tr>
+      <td>Non-Forested Vegetation</td>
+      <td>34</td>
+      <td>34</td>
+      <td>0%</td>
+    </tr>
+    <tr>
+      <td>Water</td>
+      <td>243</td>
+      <td>243</td>
+      <td>0%</td>
+    </tr>
+    <tr>
+      <td>Wetland</td>
+      <td>2,154</td>
+      <td>2,155</td>
+      <td>+0.07%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Development still shows the largest percent increase within the buffer, consistent with — though smaller in magnitude than — the 4.83% increase across the full watershed. That agriculture remains the predominant land cover directly along the creek in both 2001 and 2011 is worth flagging on its own: agricultural land immediately adjacent to a waterway carries real implications for runoff and stream health, independent of whether its share is shrinking slightly over time.</p>
+
+<h2 id="agricultural-land-by-sub-basin">Agricultural land by sub-basin</h2>
+
+<p>Intersecting the land-cover layers with the watershed’s five sub-basins isolates agricultural area at a finer spatial resolution than the watershed-wide numbers allow:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Basin</th>
+      <th>2001 acres</th>
+      <th>2011 acres</th>
+      <th>% Change</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>9,294</td>
+      <td>8,953</td>
+      <td>-3.67%</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>7,445</td>
+      <td>7,370</td>
+      <td>-1.00%</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>10,658</td>
+      <td>10,650</td>
+      <td>-0.08%</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>13,611</td>
+      <td>13,574</td>
+      <td>-0.28%</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>6,468</td>
+      <td>6,415</td>
+      <td>-0.82%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Basin 4 had the most agricultural land in both years, holding its position as the watershed’s dominant agricultural sub-basin despite a slight decline. Basin 1, meanwhile, saw the steepest drop of any sub-basin at -3.67% — well above the -1.08% agricultural decline seen watershed-wide — making it the clearest hotspot of agricultural land conversion over the decade, even though it isn’t the basin with the most farmland overall.</p>
+
+  </div>
+
+  
+  
+</article>
+
+    </main>
+
+    <footer class="wrap"><span>© 2026 Owen Widdis</span><span class="footer-links"><a href="mailto:walkerwiddis@gmail.com">walkerwiddis@gmail.com</a><a class="social-link " href="https://github.com/owenwiddis" target="_blank" rel="noreferrer" aria-label="GitHub"><img src="/assets/icons/github-mark-2.png" alt="" /></a><a class="social-link " href="https://www.linkedin.com/in/owen-widdis-041470220/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><img src="/assets/icons/linkedin-mark-p-500-1.png" alt="" /></a></span></footer>
+    <script>
+      document.documentElement.classList.add('js');
+      document.addEventListener('DOMContentLoaded', function () {
+        var sel = '.intro > *, .section, .section--stacked, .about-section, .thumb-group, .thumb-card, .edu-list li, .exp-list li, .project-page > *';
+        var imgSel = '.intro img, .about-portrait, .about-polaroid, .about-bento img, .about-split img';
+        var els = document.querySelectorAll(sel + ',' + imgSel);
+        if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('is-in'); }); return; }
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+        els.forEach(function (e, i) {
+          e.classList.add(e.matches(imgSel) ? 'reveal-img' : 'reveal');
+          e.style.setProperty('--d', ((i % 4) * 0.05) + 's');
+          io.observe(e);
+        });
+      });
+    </script>
+    <button class="to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+    <script>
+      (function () {
+        var b = document.querySelector('.to-top');
+        function t() { b.classList.toggle('is-visible', window.scrollY > 500); }
+        window.addEventListener('scroll', t, { passive: true }); t();
+        b.addEventListener('click', function () {
+          var r = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.scrollTo({ top: 0, behavior: r ? 'auto' : 'smooth' });
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Owen Widdis - environmental data, GIS, and research." />
+    <title>Owen Widdis</title>
+    <link rel="icon" type="image/png" href="/assets/owen-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header wrap">
+      <a class="brand" href="/" aria-label="Owen Widdis home"><img class="brand-mark" src="/assets/owen-logo.png" alt="" /> Owen Widdis</a>
+      <nav aria-label="Primary navigation">
+        <a href="/projects.html">Projects</a>
+        <a href="/about.html">About</a>
+        <a href="/assets/resume.pdf" target="_blank" rel="noreferrer">Résumé</a>
+        <a href="mailto:walkerwiddis@gmail.com">Contact</a>
+      </nav>
+    </header>
+
+    <main class="wrap">
+      <section class="intro" id="about">
+  <div class="intro-copy">
+    <h1>Owen Widdis</h1>
+    <p class="lead">I work with <span class="hl">spatial data</span> and <span class="hl">machine learning</span> to answer questions about the places we live and the systems around us.</p>
+    <p>I'm an M.S. Data Analytics candidate at the University of Michigan School of Information, with a geospatial and environmental focus. My work so far spans wildlife research, hazard analysis, machine learning applications, and environmental mapping. I'm interested in ethical applications and development of these powerful and evolutionary technologies.</p>
+    <p class="links"><a href="/projects.html">View projects →</a><a class="social-link social-link--lg" href="https://github.com/owenwiddis" target="_blank" rel="noreferrer" aria-label="GitHub"><img src="/assets/icons/github-mark-2.png" alt="" /></a><a class="social-link social-link--lg" href="https://www.linkedin.com/in/owen-widdis-041470220/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><img src="/assets/icons/linkedin-mark-p-500-1.png" alt="" /></a></p>
+    <a class="about-btn" href="/about.html">About Me</a>
+  </div>
+  <figure class="headshot">
+    <img src="/assets/owen-headshot.jpg" alt="Owen Widdis smiling in a patterned button-up shirt" />
+  </figure>
+</section>
+
+<section class="section section--stacked" aria-labelledby="projects-heading">
+  <p class="section-label" id="projects-heading">Featured work</p>
+  <div>
+    <div class="big3-grid">
+      
+      
+      
+<a class="thumb-card" href="/projects/tiger-behavior-research/">
+  <div class="thumb-card__media">
+    <img class="thumb-card__cover" src="/assets/covers/tampa-tiger.jpeg" alt="" />
+  </div>
+  <h3>WildVE: Validating AI Models for Wild Tiger Behavior</h3>
+  <p>Labeled millions of frames of camera-trap footage to validate AI video identification for wild Panthera tigris.</p>
+  <p class="thumb-meta">Conservation research · Machine Learning · Data Management • 2025</p>
+  
+  <ul class="tag-row"><li>R</li><li>Python</li><li>AI video identification ensembles</li></ul>
+  
+</a>
+
+      
+      
+<a class="thumb-card" href="/projects/coco-lab-website/">
+  <div class="thumb-card__media">
+    <img class="thumb-card__cover" src="/assets/covers/icon-coco.png" alt="" />
+  </div>
+  <h3>Rebuilding the Conservation & Coexistence Lab's Website</h3>
+  <p>Owned a full migration and redesign — content strategy, a WordPress platform migration, and custom PHP templates.</p>
+  <p class="thumb-meta">Web systems · WordPress • 2025</p>
+  
+  <ul class="tag-row"><li>WordPress</li><li>PHP</li><li>ACF</li></ul>
+  
+</a>
+
+      
+      
+<a class="thumb-card" href="/projects/bee-project/">
+  <div class="thumb-card__media">
+    <img class="thumb-card__cover" src="/assets/covers/bee-project.png" alt="" />
+  </div>
+  <h3>Kent County Bee Reporting Patterns</h3>
+  <p>Where do bee reports cluster in Kent County, Michigan, and do the same places stand out year to year?</p>
+  <p class="thumb-meta">SEAS · Spatial analysis • 2026</p>
+  
+  <ul class="tag-row"><li>R</li><li>Python</li><li>ArcGIS Pro</li></ul>
+  
+</a>
+
+      
+    </div>
+    <a class="plain-link" href="/projects.html">Browse all 16 projects →</a>
+  </div>
+</section>
+
+    </main>
+
+    <footer class="wrap"><span>© 2026 Owen Widdis</span><span class="footer-links"><a href="mailto:walkerwiddis@gmail.com">walkerwiddis@gmail.com</a><a class="social-link " href="https://github.com/owenwiddis" target="_blank" rel="noreferrer" aria-label="GitHub"><img src="/assets/icons/github-mark-2.png" alt="" /></a><a class="social-link " href="https://www.linkedin.com/in/owen-widdis-041470220/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><img src="/assets/icons/linkedin-mark-p-500-1.png" alt="" /></a></span></footer>
+    <script>
+      document.documentElement.classList.add('js');
+      document.addEventListener('DOMContentLoaded', function () {
+        var sel = '.intro > *, .section, .section--stacked, .about-section, .thumb-group, .thumb-card, .edu-list li, .exp-list li, .project-page > *';
+        var imgSel = '.intro img, .about-portrait, .about-polaroid, .about-bento img, .about-split img';
+        var els = document.querySelectorAll(sel + ',' + imgSel);
+        if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('is-in'); }); return; }
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+        els.forEach(function (e, i) {
+          e.classList.add(e.matches(imgSel) ? 'reveal-img' : 'reveal');
+          e.style.setProperty('--d', ((i % 4) * 0.05) + 's');
+          io.observe(e);
+        });
+      });
+    </script>
+    <button class="to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+    <script>
+      (function () {
+        var b = document.querySelector('.to-top');
+        function t() { b.classList.toggle('is-visible', window.scrollY > 500); }
+        window.addEventListener('scroll', t, { passive: true }); t();
+        b.addEventListener('click', function () {
+          var r = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.scrollTo({ top: 0, behavior: r ? 'auto' : 'smooth' });
+        });
+      })();
+    </script>
+  </body>
+</html>

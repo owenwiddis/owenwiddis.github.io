@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Environmental data, GIS, and research." />
+    <title>Kent County Bee Reporting Patterns | Owen Widdis</title>
+    <link rel="icon" type="image/png" href="/assets/owen-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header wrap">
+      <a class="brand" href="/" aria-label="Owen Widdis home"><img class="brand-mark" src="/assets/owen-logo.png" alt="" /> Owen Widdis</a>
+      <nav aria-label="Primary navigation">
+        <a href="/projects.html">Projects</a>
+        <a href="/about.html">About</a>
+        <a href="/assets/resume.pdf" target="_blank" rel="noreferrer">Résumé</a>
+        <a href="mailto:walkerwiddis@gmail.com">Contact</a>
+      </nav>
+    </header>
+
+    <main class="wrap">
+      <article class="project-page">
+  <a class="back-link" href="/projects.html">← All projects</a>
+  <p class="project-kind">SEAS · Spatial analysis</p>
+  <h1>Kent County Bee Reporting Patterns</h1>
+  <p class="lead">Where do bee reports cluster in Kent County, Michigan, and do the same places stand out year to year?</p>
+
+  
+  <a class="project-hero-link" href="/assets/covers/bee-project.png" target="_blank" rel="noopener">
+    <img class="project-hero" src="/assets/covers/bee-project.png" alt="Kent County Bee Reporting Patterns map" />
+  </a>
+  
+
+  <div class="metadata">
+    <b>When</b><span>EAS 543, Fall 2026</span>
+    <b>Tools</b><span>R · Python · ArcGIS Pro · iNaturalist · NLCD</span>
+    <b>Role</b><span>Team project with Claire Ye and Minhai Li</span>
+  </div>
+
+  <div class="prose project-body">
+    <p>Community science platforms like iNaturalist produce a lot of bee records, but where people report bees isn’t the same as where bees are. This project asks where reports cluster in Kent County, Michigan, and whether the same places stand out in different Augusts.</p>
+
+<h2 id="approach">Approach</h2>
+
+<p>We used research-grade iNaturalist records for three species: honey bee, common eastern bumble bee, and eastern carpenter bee. Reports were counted on a fixed 6 km hexagonal grid of 95 cells. We tested for spatial autocorrelation with global and local Moran’s I (row-standardized queen weights, 999 permutations, Benjamini–Hochberg correction).</p>
+
+<p>NLCD 2025 land cover let us define two study areas: an “Urban 58” set of cells around Grand Rapids and an “Interior 30” subset, shown in the map above.</p>
+
+<p>Our hypothesis was that reports would be positively autocorrelated and concentrated in the urbanized areas near Grand Rapids.</p>
+
+<h2 id="findings">Findings</h2>
+
+<ul>
+  <li>Across the 2023–2025 August data, only 2025 showed local High–High clusters after correction: five countywide and three in the Grand Rapids study area.</li>
+  <li>In a November snapshot covering eleven Augusts, one interior cell was High–High and two were Low–Low. That High–High result is sensitive to which snapshot of the data you use.</li>
+  <li>One observer made 66 of the 123 reports in cell 38. Under all four counting rules we tested, that cell stayed above the 0.05 threshold.</li>
+</ul>
+
+<h2 id="limitations">Limitations</h2>
+
+<p>Observer effort is uneven, and 230 of 619 records in the November data have publicly obscured coordinates. Edge effects matter at the county boundary, we used a single land-cover layer for every year, and we don’t know true bee population density. Reporting patterns tell us about people as much as bees.</p>
+
+<h2 id="tools-and-data">Tools and data</h2>
+
+<p>Analysis was done in R (sf, spdep, dplyr, tidyr, ggplot2), with Python for downloading and clipping data and ArcGIS Pro for the study-area map. Data came from iNaturalist, the 2024 TIGER/Line county shapefile, and NLCD 2025. We used ChatGPT and Claude for coding help, and we reviewed and tested all AI-assisted code ourselves.</p>
+
+  </div>
+
+  
+  <p class="note"><a href="https://github.com/owenwiddis/eas-543-beeconnectivity" target="_blank" rel="noreferrer">View project repository on GitHub ↗</a></p>
+  
+  
+</article>
+
+    </main>
+
+    <footer class="wrap"><span>© 2026 Owen Widdis</span><span class="footer-links"><a href="mailto:walkerwiddis@gmail.com">walkerwiddis@gmail.com</a><a class="social-link " href="https://github.com/owenwiddis" target="_blank" rel="noreferrer" aria-label="GitHub"><img src="/assets/icons/github-mark-2.png" alt="" /></a><a class="social-link " href="https://www.linkedin.com/in/owen-widdis-041470220/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><img src="/assets/icons/linkedin-mark-p-500-1.png" alt="" /></a></span></footer>
+    <script>
+      document.documentElement.classList.add('js');
+      document.addEventListener('DOMContentLoaded', function () {
+        var sel = '.intro > *, .section, .section--stacked, .about-section, .thumb-group, .thumb-card, .edu-list li, .exp-list li, .project-page > *';
+        var imgSel = '.intro img, .about-portrait, .about-polaroid, .about-bento img, .about-split img';
+        var els = document.querySelectorAll(sel + ',' + imgSel);
+        if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('is-in'); }); return; }
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+        els.forEach(function (e, i) {
+          e.classList.add(e.matches(imgSel) ? 'reveal-img' : 'reveal');
+          e.style.setProperty('--d', ((i % 4) * 0.05) + 's');
+          io.observe(e);
+        });
+      });
+    </script>
+    <button class="to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+    <script>
+      (function () {
+        var b = document.querySelector('.to-top');
+        function t() { b.classList.toggle('is-visible', window.scrollY > 500); }
+        window.addEventListener('scroll', t, { passive: true }); t();
+        b.addEventListener('click', function () {
+          var r = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.scrollTo({ top: 0, behavior: r ? 'auto' : 'smooth' });
+        });
+      })();
+    </script>
+  </body>
+</html>
