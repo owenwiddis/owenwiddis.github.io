@@ -6,33 +6,36 @@ section: big3
 summary: "Where do bee reports cluster in Kent County, Michigan, and do the same places stand out year to year?"
 date_label: "EAS 543, Fall 2026"
 tools: ["R", "Python", "ArcGIS Pro", "iNaturalist", "NLCD"]
-role: "Team project with Claire Ye and Minhai Li"
+role: "Team project with Claire Ye and Minhai Li (EAS 543 preliminary analysis)"
 cover: /assets/covers/bee-project.png
 github: https://github.com/owenwiddis/eas-543-beeconnectivity
 year: 2026
 sort_key: 202600
 order: 3
 ---
-Community science platforms like iNaturalist produce a lot of bee records, but where people report bees isn't the same as where bees are. This project asks where reports cluster in Kent County, Michigan, and whether the same places stand out in different Augusts.
+Community science platforms like iNaturalist produce a lot of bee records, but where people report bees isn't the same as where bees are. For EAS 543, our team of three (Claire Ye, Minhai Li and me) asked where reports of three bee species cluster in Kent County, Michigan, and whether the same places stand out in different Augusts. The full report, code and data pipeline are in the [GitHub repository](https://github.com/owenwiddis/eas-543-beeconnectivity).
 
 ## Approach
 
-We used research-grade iNaturalist records for three species: honey bee, common eastern bumble bee, and eastern carpenter bee. Reports were counted on a fixed 6 km hexagonal grid of 95 cells. We tested for spatial autocorrelation with global and local Moran's I (row-standardized queen weights, 999 permutations, Benjamini–Hochberg correction).
+- **Data.** Research-grade iNaturalist records of honey bees (*Apis mellifera*), common eastern bumble bees (*Bombus impatiens*) and eastern carpenter bees (*Xylocopa virginica*), for August 2023–2025 and August 2016–2026.
+- **Grid.** Reports counted on a fixed 6 km hexagonal grid of 95 cells in an equal-area projection (EPSG:5070). Cells with zero reports were kept, since a zero means no report, not no bees.
+- **Study areas.** Using NLCD land cover, we narrowed the county to a 58-cell urban focal area (**Urban 58**) and a 30-cell **Interior 30** whose neighbors all fall inside it, to check that results didn't depend on edge cells.
+- **Statistics.** Global Moran's I to test for clustering, then Local Moran's I (LISA) to find where, with queen-contiguity weights, 999 permutations and Benjamini–Hochberg correction for multiple tests.
 
-NLCD 2025 land cover let us define two study areas: an "Urban 58" set of cells around Grand Rapids and an "Interior 30" subset, shown in the map above.
+![Kent County and the fixed analysis extents. Shaded cells show Urban 58 and its Interior 30 subset.](/assets/bee/study_area.png)
 
-Our hypothesis was that reports would be positively autocorrelated and concentrated in the urbanized areas near Grand Rapids.
+## What we found
 
-## Findings
+- **Reports are strongly clustered.** Global Moran's I was positive and significant in every August map, strongest in 2025, with reports concentrated around Grand Rapids and few in the agricultural north.
+- **Only 2025 had significant local clusters.** After correction, August 2025 had five High–High cells county-wide, three of them in Urban 58, all in the Grand Rapids core. 2023 and 2024 had none.
+- **More years sharpen the picture.** In Interior 30, pooling eleven Augusts (619 reports) left one High–High cell (122 reports) in the same core and two Low–Low cells to the north. The three-August window (353 reports) had none after correction.
 
-- Across the 2023–2025 August data, only 2025 showed local High–High clusters after correction: five countywide and three in the Grand Rapids study area.
-- In a November snapshot covering eleven Augusts, one interior cell was High–High and two were Low–Low. That High–High result is sensitive to which snapshot of the data you use.
-- One observer made 66 of the 123 reports in cell 38. Under all four counting rules we tested, that cell stayed above the 0.05 threshold.
+![Interior 30 by August window. Left: report counts on a shared scale. Right: BH-adjusted LISA significance in the same cells.](/assets/bee/temporal_lisa.png)
 
-## Limitations
+## Takeaways and limits
 
-Observer effort is uneven, and 230 of 619 records in the November data have publicly obscured coordinates. Edge effects matter at the county boundary, we used a single land-cover layer for every year, and we don't know true bee population density. Reporting patterns tell us about people as much as bees.
+The main cluster sits in the same place across windows, but our counts aren't adjusted for observer effort, so it most likely reflects where people record observations rather than where bees are. About 37% of Interior 30 records also have obscured coordinates, and the 6 km grid was chosen for data coverage rather than tested against other sizes.
 
-## Tools and data
+The next step is normalizing bee reports by all iNaturalist insect reports in the same cell and month to separate observer effort from bee reporting, then testing land cover and park access as explanatory variables.
 
-Analysis was done in R (sf, spdep, dplyr, tidyr, ggplot2), with Python for downloading and clipping data and ArcGIS Pro for the study-area map. Data came from iNaturalist, the 2024 TIGER/Line county shapefile, and NLCD 2025. We used ChatGPT and Claude for coding help, and we reviewed and tested all AI-assisted code ourselves.
+*We used ChatGPT and Claude to help write and debug code, restructure the repository, format the report and revise wording. Minhai ran the R analyses locally, and the authors are responsible for the final interpretation.*
