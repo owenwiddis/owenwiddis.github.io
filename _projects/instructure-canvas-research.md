@@ -17,7 +17,7 @@ order: 3
 A semester-long consulting project for Instructure, the company behind the Canvas LMS, completed for SI 500 (Problem Solving with People, Information, & Technology) at the University of Michigan School of Information. Our team of four delivered a final report and presentation directly to the client.
 
 ![Our four-person team after presenting our findings](/assets/covers/instructure.jpg)
-*Our team after presenting to the client.*
+*My wonderful and amazing team!*
 
 ## The question
 
@@ -34,9 +34,9 @@ We focused on three themes in learners' experiences: autonomy, access and commun
 - **Analysis.** We turned each interview transcript into sticky notes in a shared Figma board, then affinity-mapped them in three rounds: clusters, meta-clusters and meta-meta-clusters. The process took about a month and shaped our findings.
 - **Iteration.** Feedback from instructors and peers, and what we learned in each interview, refined our protocol as we went.
 
-## Insights
+## What did we learn?
 
-1. **Learners want structured autonomy.** Alternative-pathway learners are self-directed and often balancing work and family. They value flexible, self-paced tools that still provide enough structure for progress, reflection and feedback.
+1. **Learners want structured autonomy.** Alternative-pathway learners are self-directed and are often balancing work and family. They value flexible, self-paced tools that still provide enough structure for progress, reflection and feedback.
 2. **Autonomy can become isolation.** Without dorms, student organizations or cohorts, these learners have fewer natural ways to meet peers and mentors. Community and supportive networks matter a great deal to them.
 3. **Employers value teamwork and adaptability.** Employers and program directors both stressed intentionally building durable skills, and alternative programs vary widely in how much they do.
 
@@ -49,7 +49,3 @@ We focused on three themes in learners' experiences: autonomy, access and commun
 ## Limitations and next steps
 
 Scheduling constraints left us with uneven coverage across stakeholder groups, especially employers and traditional-pathway students. All interviews were local to Ann Arbor, and we had no time for surveys or focus groups. With more time we would wireframe, prototype and usability-test the recommendations inside Canvas.
-
-## My contributions
-
-I interviewed participants, helped analyze the data and generate our insights and recommendations, wrote the process, insights and recommendations sections, and created the interview appendix.

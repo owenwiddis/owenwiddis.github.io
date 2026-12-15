@@ -438,3 +438,21 @@ main.wrap{position:relative;isolation:isolate}
 .about-bento--conf .conf-b{aspect-ratio:auto}
 .about-bento--conf .conf-b img{position:absolute;inset:0;object-position:50% 60%}
 @media(max-width:700px){.about-bento--conf .conf-b{aspect-ratio:3/4}}
+
+/* ---- Mobile: hamburger nav + responsive images ---- */
+img{max-width:100%;height:auto}
+.project-body img{display:block;width:100%;height:auto;margin:22px 0 8px;border-radius:18px;border:1px solid var(--line)}
+.project-body img + em{display:block;color:var(--muted);font-size:13px;margin-bottom:22px}
+.nav-toggle{display:none;width:44px;height:44px;margin-right:-8px;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.nav-toggle span{display:block;width:20px;height:2px;border-radius:2px;background:var(--text);transition:transform .25s ease,opacity .2s ease}
+.site-header.nav-open .nav-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.site-header.nav-open .nav-toggle span:nth-child(2){opacity:0}
+.site-header.nav-open .nav-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:700px){
+  .nav-toggle{display:flex}
+  .site-header nav{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;flex-direction:column;gap:0;padding:8px;border:1px solid var(--line);border-radius:24px;background:rgba(21,23,23,.96);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .site-header.nav-open nav{display:flex}
+  .site-header nav a{padding:14px 16px;border-radius:16px;font-size:16px;color:var(--text)}
+  .site-header nav a:hover,.site-header nav a:active{background:var(--surface)}
+  .brand{font-size:16px;white-space:nowrap}
+}

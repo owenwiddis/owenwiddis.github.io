@@ -14,7 +14,8 @@
   <body>
     <header class="site-header wrap">
       <a class="brand" href="{{ '/' | relative_url }}" aria-label="Owen Widdis home"><img class="brand-mark" src="{{ '/assets/owen-logo.png' | relative_url }}" alt="" /> Owen Widdis</a>
-      <nav aria-label="Primary navigation">
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+      <nav id="site-nav" aria-label="Primary navigation">
         <a href="{{ '/projects.html' | relative_url }}">Projects</a>
         <a href="{{ '/about.html' | relative_url }}">About</a>
         <a href="{{ '/assets/resume.pdf' | relative_url }}" target="_blank" rel="noreferrer">Résumé</a>
@@ -56,6 +57,17 @@
           var r = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
           window.scrollTo({ top: 0, behavior: r ? 'auto' : 'smooth' });
         });
+      })();
+    </script>
+    <script>
+      (function () {
+        var t = document.querySelector('.nav-toggle'), h = document.querySelector('.site-header');
+        if (!t) return;
+        function set(o) { h.classList.toggle('nav-open', o); t.setAttribute('aria-expanded', o); t.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); }
+        t.addEventListener('click', function () { set(!h.classList.contains('nav-open')); });
+        document.querySelectorAll('#site-nav a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+        document.addEventListener('click', function (e) { if (!h.contains(e.target)) set(false); });
       })();
     </script>
   </body>
