@@ -7,6 +7,10 @@ layout: default
   <h1>{{ page.title }}</h1>
   <p class="lead">{{ page.summary }}</p>
 
+  {% if page.github %}
+  <p class="project-actions"><a class="btn-github" href="{{ page.github }}" target="_blank" rel="noreferrer">View on GitHub ↗</a></p>
+  {% endif %}
+
   {% if page.cover %}
   <a class="project-hero-link" href="{{ page.cover | relative_url }}" target="_blank" rel="noopener">
     <img class="project-hero" src="{{ page.cover | relative_url }}" alt="{{ page.title }} map" />
@@ -25,9 +29,6 @@ layout: default
     {{ content }}
   </div>
 
-  {% if page.github %}
-  <p class="note"><a href="{{ page.github }}" target="_blank" rel="noreferrer">View project repository on GitHub ↗</a></p>
-  {% endif %}
   {% if page.external %}
   <p class="note"><a href="{{ page.external }}" target="_blank" rel="noreferrer">View interactive prototype ↗</a></p>
   {% endif %}

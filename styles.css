@@ -456,3 +456,11 @@ img{max-width:100%;height:auto}
   .site-header nav a:hover,.site-header nav a:active{background:var(--surface)}
   .brand{font-size:16px;white-space:nowrap}
 }
+
+/* ---- Project pages: full container width + GitHub button at top ---- */
+.project-page{max-width:none}
+.project-page .lead{max-width:none}
+.project-body,.project-body p{max-width:none}
+.project-actions{margin:0 0 28px}
+.btn-github{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--text);font-size:14px;font-weight:500;text-decoration:none;transition:border-color .15s ease,transform .15s ease}
+.btn-github:hover{border-color:var(--accent);transform:translateY(-2px)}
