@@ -36,4 +36,4 @@ The script writes a CSV for each video plus a summary spreadsheet. Each flagged 
 
 ## Making review manageable
 
-The summary spreadsheet groups discrepancies by video and sorts them by percent difference, with the number of disagreements and each observer's row count for context. We added columns for assigning each video to a reviewer and tracking completion, and another for questions that need the principal investigator's call. The review was split evenly between two observers, each taking about half of the videos.
+The summary spreadsheet groups discrepancies by video and sorts them by percent difference, with the number of disagreements and each observer's row count for context. We added columns for assigning each video to a reviewer and tracking completion, and another for questions that need the principal investigator's call. The review was split evenly between two observers, each taking about half of the videos.  
