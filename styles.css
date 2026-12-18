@@ -474,3 +474,13 @@ img{max-width:100%;height:auto}
   mask-composite:intersect}
 .hero-img + .intro{padding-top:20px}
 @media(max-width:700px){.hero-img{width:140vw;margin-left:50%}.hero-img + .intro{padding-top:0}}
+
+/* ---- Home intro restyled to match the hero image: centered, light, wide-tracked ---- */
+.intro{grid-template-columns:1fr;gap:0;padding-top:10px;text-align:center}
+.intro-copy{max-width:860px;margin:0 auto}
+.intro .lead{font-weight:300;letter-spacing:.05em;line-height:1.55;font-size:clamp(1.15rem,2.4vw,1.6rem);margin:0 auto 26px}
+.intro-copy>p:not(.kicker):not(.lead):not(.links){max-width:700px;margin-left:auto;margin-right:auto;font-weight:300;letter-spacing:.03em}
+.intro .links{justify-content:center;align-items:center}
+.intro .links a:first-child{letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.intro .about-btn{margin-top:22px}
+@media(max-width:700px){.intro .lead{letter-spacing:.03em}}
