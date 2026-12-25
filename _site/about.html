@@ -8,13 +8,14 @@
     <link rel="icon" type="image/png" href="/assets/owen-logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css?v=1798234619" />
   </head>
   <body>
     <header class="site-header wrap">
       <a class="brand" href="/" aria-label="Owen Widdis home"><img class="brand-mark" src="/assets/owen-logo.png" alt="" /> Owen Widdis</a>
-      <nav aria-label="Primary navigation">
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+      <nav id="site-nav" aria-label="Primary navigation">
         <a href="/projects.html">Projects</a>
         <a href="/about.html">About</a>
         <a href="/assets/resume.pdf" target="_blank" rel="noreferrer">Résumé</a>
@@ -33,7 +34,7 @@
   <p class="section-label">Who I am</p>
   <div class="about-split about-split--photo">
     <div class="prose">
-    <p>I'm Owen Widdis, originally from the metro Detroit area and now based in Ann Arbor. I'm a graduate student at the University of Michigan School of Information, on the Information and Data Analytics pathway. I spend much of my time collecting, analyzing, and modeling data through statistics, SQL and databases, and machine learning. I also take courses at the School for Environment and Sustainability, where I'm learning GIS and spatial statistics. Combining those skills with what I've learned at the School of Information, I'm building a career as a geoinformatics professional.</p>
+    <p>I'm Owen Widdis, originally from the metro Detroit area and now based in Ann Arbor. I'm a graduate student at the University of Michigan School of Information, pursuing Big Data Analytics. I spend much of my time collecting, analyzing, and modeling data through statistics, SQL and databases, and machine learning. I also take courses at the School for Environment and Sustainability, where I'm studying GIS and spatial statistics. Combining those skills with what I've learned at the School of Information, I'm building a career as a geoinformatics professional.</p>
   </div>
     <figure class="about-hero__photo"><img src="/assets/about/about-portrait.jpg" alt="Owen smiling outside a stone building in Ann Arbor" /></figure>
   </div>
@@ -62,12 +63,12 @@
     <ul class="edu-list exp-list">
       
       <li>
-        <span class="edu-logo edu-logo--um"><img src="/assets/icons/um-block-m.png" alt="" /></span>
+        <span class="edu-logo edu-logo--light"><img src="/assets/covers/icon-coco.png" alt="" /></span>
         <span><strong>Research Assistant, Conservation & Coexistence Research Group</strong><br />UM School for Environment and Sustainability · Ann Arbor, MI · Jun 2025 – Present<br /><span class="exp-desc">Labeled 4+ million frames of tiger behavior and evaluate AI models that detect wildlife in video.</span></span>
       </li>
       
       <li>
-        <span class="edu-logo edu-logo--um"><img src="/assets/icons/um-block-m.png" alt="" /></span>
+        <span class="edu-logo edu-logo--light"><img src="/assets/covers/icon-coco.png" alt="" /></span>
         <span><strong>Website Administrator, Conservation & Coexistence Research Group</strong><br />UM School for Environment and Sustainability · Ann Arbor, MI · Dec 2025 – Present<br /><span class="exp-desc">Led the redesign and migration of the lab's website.</span></span>
       </li>
       
@@ -117,18 +118,22 @@
   <div class="prose">
     <p>I had a wonderful opportunity to attend the annual CalGIS conference work in January 2026 hosted at Esri's campus in Redlands, California. It was my first professional conference, made possible by a UMSI student conference grant. I met GIS professionals from across the country, learned how they use spatial tools and methods to solve real problems, and left with a clearer sense of what I want my own work to do. This experience would not have been possible without UMSI, the Geospatial Professional Network California chapter for organizing, and Esri for hosting. I hope to attend the conference again in the future!</p>
   </div>
+  <div class="about-bento about-bento--conf">
+    <figure class="conf-a"><img src="/assets/about/calgis-speakers.jpg" alt="Five CalGIS speakers standing in front of large Esri map displays" loading="lazy" /><figcaption>Friends I met at the conference! - Esri campus, Redlands, California</figcaption></figure>
+    <figure class="conf-b"><img src="/assets/about/calgis-sign.jpg" alt="Welcome to the CalGIS Conference sign outside the Esri building" loading="lazy" /><figcaption>CalGIS Conference, January 2026</figcaption></figure>
+  </div>
 </section>
 
 <section class="section section--stacked about-section">
   <p class="section-label">Outside of work</p>
   <div>
     <div class="prose">
-      <p>Outside of my professional work, I'm a competitive Rubik's Cube solver and a volunteer for the World Cube Association, the governing body for official Rubik's Cube competitions. I've been competing since 2015, and in 2023 I became the United States national champion in Fewest Moves, solving the cube in as few moves as possible. I also teach and do outreach, including an informational seminar at the 2022 North American Cubing Championship and a workshop teaching kids to solve the cube at the Westport Public Library in Westport, Connecticut. I also love photography, design, music, hiking, baseball, and cats.</p>
+      <p>Outside of my professional work, I'm a competitive Rubik's Cube solver and a volunteer for the World Cube Association, the governing body for official Rubik's Cube competitions. I've been competing since 2015, and in 2023 I became the United States national champion in solving the cube in the fewsest moves. I also teach and do outreach, including an informational seminar at the 2022 North American Cubing Championship and a workshop teaching kids to solve the cube at the Westport Public Library in Westport, Connecticut. I also love photography, design, music, hiking, baseball, and cats.</p>
     </div>
     <div class="about-bento">
-      <figure class="bento-a"><img src="/assets/about/natswin.jpg" alt="Three competitors holding trophies on the podium at Cubing USA Nationals" loading="lazy" /><figcaption>Cubing USA Nationals</figcaption></figure>
-      <figure class="bento-b"><img src="/assets/about/seminar.jpg" alt="Two speakers with microphones on stage at the 2022 WCA North American Championship in Toronto" loading="lazy" /><figcaption>Seminar at the 2022 North American Championship</figcaption></figure>
-      <figure class="bento-c"><img src="/assets/about/cat.jpg" alt="Owen crouching in a shop to pet a fluffy cat" loading="lazy" /><figcaption>Always stopping for cats</figcaption></figure>
+      <figure class="bento-a"><img src="/assets/about/natswin.jpg" alt="Three competitors holding trophies on the podium at Cubing USA Nationals" loading="lazy" /><figcaption>Cubing USA Nationals 2023 Fewest Moves Podium - Pittsburgh, Pennsylvania</figcaption></figure>
+      <figure class="bento-b"><img src="/assets/about/seminar.jpg" alt="Two speakers with microphones on stage at the 2022 WCA North American Championship in Toronto" loading="lazy" /><figcaption>Seminar at the 2022 North American Championship - Toronto, Canada</figcaption></figure>
+      <figure class="bento-c"><img src="/assets/about/cat.jpg" alt="Owen crouching in a shop to pet a fluffy cat" loading="lazy" /><figcaption>Me and my friend</figcaption></figure>
     </div>
   </div>
 </section>
@@ -165,6 +170,17 @@
           var r = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
           window.scrollTo({ top: 0, behavior: r ? 'auto' : 'smooth' });
         });
+      })();
+    </script>
+    <script>
+      (function () {
+        var t = document.querySelector('.nav-toggle'), h = document.querySelector('.site-header');
+        if (!t) return;
+        function set(o) { h.classList.toggle('nav-open', o); t.setAttribute('aria-expanded', o); t.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); }
+        t.addEventListener('click', function () { set(!h.classList.contains('nav-open')); });
+        document.querySelectorAll('#site-nav a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+        document.addEventListener('click', function (e) { if (!h.contains(e.target)) set(false); });
       })();
     </script>
   </body>

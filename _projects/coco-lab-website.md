@@ -2,7 +2,7 @@
 title: "Conservation & Coexistence Lab Website"
 categoryLabel: "Web development · Information architecture"
 category: web
-section: si
+section: big3
 summary: "Migrated a research lab's website from Weebly to WordPress and rebuilt it around structured data, so a publication or profile is added once and appears everywhere it belongs."
 date_label: "Summer–Fall 2026"
 tools: ["WordPress", "Elementor", "PHP", "Advanced Custom Fields", "JavaScript", "CSS", "Yoast SEO"]
@@ -12,7 +12,7 @@ cover: /assets/covers/coco-cover.png
 featured: true
 year: 2026
 sort_key: 202699
-order: 1
+order: 2
 ---
 
 ## Background

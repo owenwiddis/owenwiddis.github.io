@@ -8,13 +8,14 @@
     <link rel="icon" type="image/png" href="/assets/owen-logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css?v=1798234619" />
   </head>
   <body>
     <header class="site-header wrap">
       <a class="brand" href="/" aria-label="Owen Widdis home"><img class="brand-mark" src="/assets/owen-logo.png" alt="" /> Owen Widdis</a>
-      <nav aria-label="Primary navigation">
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+      <nav id="site-nav" aria-label="Primary navigation">
         <a href="/projects.html">Projects</a>
         <a href="/about.html">About</a>
         <a href="/assets/resume.pdf" target="_blank" rel="noreferrer">Résumé</a>
@@ -27,7 +28,9 @@
   <a class="back-link" href="/projects.html">← All projects</a>
   <p class="project-kind">Conservation research · Machine Learning · Data Management</p>
   <h1>WildVE: Validating AI Models for Wild Tiger Behavior</h1>
-  <p class="lead">Labeled millions of frames of camera-trap footage to validate AI video identification for wild Panthera tigris.</p>
+  <p class="lead">Evaluating how well AI wildlife detection models perform on tiger video, from labeling nearly 4 million frames to building the QA tooling and writing the manuscript.</p>
+
+  
 
   
   <a class="project-hero-link" href="/assets/covers/tampa-tiger.jpeg" target="_blank" rel="noopener">
@@ -37,24 +40,39 @@
 
   <div class="metadata">
     <b>When</b><span>June 2025 – Present</span>
-    <b>Tools</b><span>R · Python · AI video identification ensembles</span>
-    <b>Role</b><span>Research Assistant, Conservation & Coexistence Research Group, UM SEAS</span>
+    <b>Tools</b><span>R · Python · Pandas · AI video identification</span>
+    <b>Role</b><span>Research Assistant and co-author, Conservation & Coexistence Research Group, UM SEAS</span>
   </div>
 
   <div class="prose project-body">
-    <p>Camera traps and field footage generate far more wild tiger video than any research group can review by hand. Ensembles of AI models can extract and classify that footage automatically — but only if they’re validated against real, human-labeled ground truth first.</p>
+    <p>Camera traps and field cameras produce far more wild tiger video than any group can review by hand, and AI tools are increasingly used to sift it. But most evaluations of those tools don’t test them under the conditions that make wildlife hard to detect in the field: low light at night and animals partly hidden by vegetation. This project tests how well detection models actually hold up, using zoo footage of tigers (<em>Panthera tigris</em>) where we can control and compare conditions. It is a project of the Conservation &amp; Coexistence Research Group at the University of Michigan School for Environment and Sustainability, led by Amelia Zuckerwise, PhD Candidate.</p>
 
-<h2 id="what-i-did">What I did</h2>
+<p>The study evaluates general-use, wildlife-specific and tiger-specific detection models using Wildlife Video Extractor (WildVE), a video-enabled tool for running these models on footage. Our team manually labeled nearly 4 million frames to serve as ground truth. We found that performance drops sharply at night and when animals are partly hidden, which suggests automated monitoring could miss tigers in exactly the conditions where they are hardest to see. The paper is in progress, so I’m keeping detailed methods and results off this page until it’s published.</p>
 
-<p>Labeled more than 4 million frames of tiger behavior and locomotion to build the ground-truth dataset the AI models are checked against, and built R and Python tooling for exporting, organizing, and validating those labels at scale.</p>
+<h2 id="my-role">My role</h2>
 
-<h2 id="why-it-matters">Why it matters</h2>
+<ul>
+  <li><strong>Behavior labeling.</strong> I labeled about half of the footage, building the ground-truth dataset that every model is scored against.</li>
+  <li><strong>Quality-control tooling.</strong> I wrote the scripts we used to check agreement between the two observers’ labels (details below).</li>
+  <li><strong>Manuscript.</strong> I’m currently writing the manuscript with the team, including figure captions and the discussion.</li>
+</ul>
 
-<p>Conservation decisions increasingly run on automated detection — but a model is only as trustworthy as its validation set.</p>
+<h2 id="checking-the-labels">Checking the labels</h2>
+
+<p>Before using the labels as ground truth, we wanted to find where our two observers disagreed. This motivated me to build a quality assurance pipeline for our data.</p>
+
+<p><strong>1. Measuring disagreement in R.</strong> The first script loops through every pair of observer exports, uses regex to match each pair to its video, and compares how many labeled rows each observer produced. The percent difference in row counts puts each video into a bin: under 10% is low disagreement, 10–50% is medium, and over 50% is high. It exports the results to a spreadsheet and plots the distribution, which is right-skewed with most videos in the low bin. That gave us a map of where the problems were.</p>
+
+<p><strong>2. Finding the exact moments in Python.</strong> Using the spreadsheet alone meant comparing CSVs by hand, which was slow. So I wrote a second script in Python with Pandas, which handles the start/stop interval format in our exports more easily than R. It converts each observer’s START/STOP rows into timed events, then matches events between the two observers when their intervals overlap within a two-second tolerance. Each candidate pair is classified as a full match, a timing mismatch (the boundaries differ by more than the tolerance), or an event only one observer recorded.</p>
+
+<p>The script writes a CSV for each video plus a summary spreadsheet. Each flagged event comes with a review window in seconds, so a reviewer can jump straight to that part of the video instead of scrubbing through hours of footage.</p>
+
+<h2 id="making-review-manageable">Making review manageable</h2>
+
+<p>The summary spreadsheet groups discrepancies by video and sorts them by percent difference, with the number of disagreements and each observer’s row count for context. We added columns for assigning each video to a reviewer and tracking completion, and another for questions that need the principal investigator’s call. The review was split evenly between two observers, each taking about half of the videos.</p>
 
   </div>
 
-  
   
 </article>
 
@@ -90,6 +108,17 @@
           var r = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
           window.scrollTo({ top: 0, behavior: r ? 'auto' : 'smooth' });
         });
+      })();
+    </script>
+    <script>
+      (function () {
+        var t = document.querySelector('.nav-toggle'), h = document.querySelector('.site-header');
+        if (!t) return;
+        function set(o) { h.classList.toggle('nav-open', o); t.setAttribute('aria-expanded', o); t.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); }
+        t.addEventListener('click', function () { set(!h.classList.contains('nav-open')); });
+        document.querySelectorAll('#site-nav a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+        document.addEventListener('click', function (e) { if (!h.contains(e.target)) set(false); });
       })();
     </script>
   </body>

@@ -494,3 +494,59 @@ h1,h2,h3,.intro h1,.page-title h1,.page-title--big h1,.prose h2,.project-list h2
 .hero-tiger + .intro{grid-template-columns:1fr;margin-top:-400px;background:rgba(17,19,19,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .hero-tiger + .intro .intro-copy{max-width:760px}
 @media(max-width:700px){.hero-tiger + .intro{margin-top:-300px;background:rgba(17,19,19,.62)}}
+
+/* ---- Home card: narrower and pushed left so the tiger stays visible ---- */
+.hero-tiger + .intro{width:min(100%,560px);margin-left:0;margin-right:auto;padding:36px;background:rgba(17,19,19,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.hero-tiger + .intro .intro-copy{max-width:none}
+.hero-tiger + .intro .lead{font-size:clamp(1.15rem,2vw,1.4rem)}
+.hero-tiger + .intro .about-btn{margin-top:22px}
+@media(max-width:700px){.hero-tiger + .intro{width:100%;padding:26px;background:rgba(17,19,19,.8)}}
+
+/* ---- Home hero: tiger framed to the right; stack card under the photo on small screens ---- */
+.hero-tiger img{object-position:50% 14%}
+@media(max-width:1000px){
+  .hero-tiger{height:clamp(380px,58vh,600px)}
+  .hero-tiger img{object-position:68% 14%}
+  .hero-tiger + .intro{width:100%;margin-top:-70px;padding:30px;background:rgba(17,19,19,.82)}
+}
+@media(max-width:700px){
+  .hero-tiger{height:clamp(340px,52vh,460px);margin-top:-80px}
+  .hero-tiger img{object-position:78% 10%}
+  .hero-tiger + .intro{margin-top:-50px;padding:24px}
+}
+
+/* ---- Faint page-wide tiger background (10%), 70% card, text block higher ---- */
+.page-ghost{position:fixed;inset:0;z-index:-1;background:url("assets/hero-tiger.jpg") center/cover no-repeat;opacity:.1;pointer-events:none}
+.hero-tiger + .intro{background:rgba(17,19,19,.7)}
+@media(min-width:1001px){.hero-tiger + .intro{margin-top:-470px}}
+@media(max-width:1000px){.hero-tiger + .intro{background:rgba(17,19,19,.7)}}
+
+/* ---- Home only: white page, dark everywhere else. Tiger is the faint background; no hero strip ---- */
+.home .page-ghost{opacity:.3;background-position:62% 20%}
+.home .intro{position:relative;z-index:2;display:block;width:min(100%,560px);margin:110px auto 90px 0;padding:36px;background:rgba(17,19,19,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);border-radius:28px;--text:#e7e9e4;--muted:#d4d8d1;--accent:#7ab6e1;--line:#3a3e3c}
+.home .intro::before{display:none}
+.home .intro .intro-copy{max-width:none}
+.home .intro .lead{font-size:clamp(1.15rem,2vw,1.4rem);margin-top:0}
+.home .intro .about-btn{margin-top:22px}
+@media(max-width:1000px){.home .intro{width:100%;margin:60px 0 70px}}
+@media(max-width:700px){.home .intro{padding:24px;margin:36px 0 56px}}
+
+/* ---- Home intro card uses the same typeface as the nav (IBM Plex Mono, thin) ---- */
+.home .intro,.home .intro p,.home .intro .lead,.home .intro a{font-family:var(--mono)}
+.home .intro .lead{font-weight:300;text-transform:uppercase;letter-spacing:.05em;line-height:1.6;font-size:clamp(1rem,1.7vw,1.2rem)}
+.home .intro .hl{font-weight:400}
+.home .intro-copy>p:not(.lead):not(.links){font-weight:300;font-size:14px;line-height:1.8;letter-spacing:.01em}
+.home .intro .links a:first-child{text-transform:uppercase;letter-spacing:.1em;font-size:12.5px}
+.home .intro .about-btn{text-transform:uppercase;letter-spacing:.1em;font-size:12.5px;font-weight:400}
+
+/* ---- Smaller big page titles (Projects + About share this) ---- */
+.page-title--big h1{font-size:clamp(2rem,4vw,2.9rem);letter-spacing:.08em}
+.page-title--big{padding:56px 0 30px}
+@media(max-width:700px){.page-title--big{padding:36px 0 20px}.page-title--big h1{letter-spacing:.05em}}
+
+/* ---- Let the blob background run behind the footer on About/Projects ---- */
+.about-blobs{bottom:-130px}
+footer.wrap{position:relative;z-index:2}
+
+/* Home: no separator line above Featured work */
+.home .section{border-top:0}

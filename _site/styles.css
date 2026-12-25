@@ -423,3 +423,130 @@ main.wrap{position:relative;isolation:isolate}
 .to-top svg{width:18px;height:18px}
 @media(max-width:700px){.to-top{right:16px;bottom:16px}}
 @media(prefers-reduced-motion:reduce){.to-top{transition:none}}
+
+/* Conference photos */
+.about-bento--conf{grid-template-columns:1.6fr 1fr;grid-template-rows:auto;margin-top:26px}
+.about-bento--conf .conf-a{grid-column:1;grid-row:1}
+.about-bento--conf .conf-b{grid-column:2;grid-row:1;aspect-ratio:3/4}
+.about-bento--conf .conf-a img{position:absolute;inset:0}
+@media(max-width:700px){.about-bento--conf{grid-template-columns:1fr}.about-bento--conf .conf-a{grid-column:1;aspect-ratio:4/3}.about-bento--conf .conf-b{grid-column:1;grid-row:2}}
+
+/* Conference photos v2: keep the group shot uncropped (4:3) */
+.about-bento--conf{grid-template-columns:1.6fr 1fr;align-items:stretch}
+.about-bento--conf .conf-a{aspect-ratio:4/3}
+.about-bento--conf .conf-a img{position:static;inset:auto;width:100%;height:100%;object-fit:cover}
+.about-bento--conf .conf-b{aspect-ratio:auto}
+.about-bento--conf .conf-b img{position:absolute;inset:0;object-position:50% 60%}
+@media(max-width:700px){.about-bento--conf .conf-b{aspect-ratio:3/4}}
+
+/* ---- Mobile: hamburger nav + responsive images ---- */
+img{max-width:100%;height:auto}
+.project-body img{display:block;width:100%;height:auto;margin:22px 0 8px;border-radius:18px;border:1px solid var(--line)}
+.project-body img + em{display:block;color:var(--muted);font-size:13px;margin-bottom:22px}
+.nav-toggle{display:none;width:44px;height:44px;margin-right:-8px;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.nav-toggle span{display:block;width:20px;height:2px;border-radius:2px;background:var(--text);transition:transform .25s ease,opacity .2s ease}
+.site-header.nav-open .nav-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.site-header.nav-open .nav-toggle span:nth-child(2){opacity:0}
+.site-header.nav-open .nav-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:700px){
+  .nav-toggle{display:flex}
+  .site-header nav{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;flex-direction:column;gap:0;padding:8px;border:1px solid var(--line);border-radius:24px;background:rgba(21,23,23,.96);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .site-header.nav-open nav{display:flex}
+  .site-header nav a{padding:14px 16px;border-radius:16px;font-size:16px;color:var(--text)}
+  .site-header nav a:hover,.site-header nav a:active{background:var(--surface)}
+  .brand{font-size:16px;white-space:nowrap}
+}
+
+/* ---- Project pages: full container width + GitHub button at top ---- */
+.project-page{max-width:none}
+.project-page .lead{max-width:none}
+.project-body,.project-body p{max-width:none}
+.project-actions{margin:0 0 28px}
+.btn-github{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--text);font-size:14px;font-weight:500;text-decoration:none;transition:border-color .15s ease,transform .15s ease}
+.btn-github:hover{border-color:var(--accent);transform:translateY(-2px)}
+
+/* ---- Mono / uppercase typography for nav + headings ---- */
+.brand{font-family:var(--mono);font-weight:400;text-transform:uppercase;letter-spacing:.14em;font-size:18px;white-space:nowrap}
+.site-header nav a{font-family:var(--mono);font-weight:400;text-transform:uppercase;letter-spacing:.12em;font-size:13px}
+h1,h2,h3,.intro h1,.page-title h1,.page-title--big h1,.prose h2,.project-list h2,.thumb-card h3,.thumb-group h2,.project-page h1,.project-body h2,.project-body h3{font-family:var(--mono);font-weight:300;text-transform:uppercase;letter-spacing:.06em}
+.page-title h1,.page-title--big h1{line-height:1.05}
+.project-page h1{font-size:clamp(1.5rem,3.4vw,2.3rem);line-height:1.2}
+.project-body h2{font-size:1.15rem}
+.project-body h3{font-size:1rem}
+.thumb-card h3,.big3-grid .thumb-card h3{font-size:1.02rem;line-height:1.35}
+.thumb-group h2{font-size:1.1rem}
+@media(max-width:700px){.brand{font-size:15px;letter-spacing:.1em}.site-header nav a{font-size:14px}}
+
+/* ---- Home: full-bleed tiger hero under the nav, intro on an opaque card ---- */
+.hero-tiger{position:relative;z-index:0;width:100vw;margin:-74px 0 0 calc(50% - 50vw);height:clamp(520px,84vh,860px);overflow:hidden}
+.hero-tiger img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 14%;opacity:.72;
+  -webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 100%);mask-image:linear-gradient(to bottom,#000 55%,transparent 100%)}
+.hero-tiger + .intro{position:relative;z-index:2;margin-top:-170px;padding:44px;background:rgba(17,19,19,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:28px;gap:44px;align-items:center}
+.hero-tiger + .intro::before{display:none}
+.hero-tiger + .intro .lead{margin-top:0}
+@media(max-width:700px){
+  .hero-tiger{height:clamp(420px,72vh,640px);margin-top:-80px}
+  .hero-tiger img{object-position:48% 12%}
+  .hero-tiger + .intro{margin-top:-110px;padding:26px;border-radius:22px;gap:22px}
+}
+
+/* ---- Home card: single column, higher up, translucent so the tiger shows through ---- */
+.hero-tiger + .intro{grid-template-columns:1fr;margin-top:-400px;background:rgba(17,19,19,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hero-tiger + .intro .intro-copy{max-width:760px}
+@media(max-width:700px){.hero-tiger + .intro{margin-top:-300px;background:rgba(17,19,19,.62)}}
+
+/* ---- Home card: narrower and pushed left so the tiger stays visible ---- */
+.hero-tiger + .intro{width:min(100%,560px);margin-left:0;margin-right:auto;padding:36px;background:rgba(17,19,19,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.hero-tiger + .intro .intro-copy{max-width:none}
+.hero-tiger + .intro .lead{font-size:clamp(1.15rem,2vw,1.4rem)}
+.hero-tiger + .intro .about-btn{margin-top:22px}
+@media(max-width:700px){.hero-tiger + .intro{width:100%;padding:26px;background:rgba(17,19,19,.8)}}
+
+/* ---- Home hero: tiger framed to the right; stack card under the photo on small screens ---- */
+.hero-tiger img{object-position:50% 14%}
+@media(max-width:1000px){
+  .hero-tiger{height:clamp(380px,58vh,600px)}
+  .hero-tiger img{object-position:68% 14%}
+  .hero-tiger + .intro{width:100%;margin-top:-70px;padding:30px;background:rgba(17,19,19,.82)}
+}
+@media(max-width:700px){
+  .hero-tiger{height:clamp(340px,52vh,460px);margin-top:-80px}
+  .hero-tiger img{object-position:78% 10%}
+  .hero-tiger + .intro{margin-top:-50px;padding:24px}
+}
+
+/* ---- Faint page-wide tiger background (10%), 70% card, text block higher ---- */
+.page-ghost{position:fixed;inset:0;z-index:-1;background:url("assets/hero-tiger.jpg") center/cover no-repeat;opacity:.1;pointer-events:none}
+.hero-tiger + .intro{background:rgba(17,19,19,.7)}
+@media(min-width:1001px){.hero-tiger + .intro{margin-top:-470px}}
+@media(max-width:1000px){.hero-tiger + .intro{background:rgba(17,19,19,.7)}}
+
+/* ---- Home only: white page, dark everywhere else. Tiger is the faint background; no hero strip ---- */
+.home .page-ghost{opacity:.3;background-position:62% 20%}
+.home .intro{position:relative;z-index:2;display:block;width:min(100%,560px);margin:110px auto 90px 0;padding:36px;background:rgba(17,19,19,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);border-radius:28px;--text:#e7e9e4;--muted:#d4d8d1;--accent:#7ab6e1;--line:#3a3e3c}
+.home .intro::before{display:none}
+.home .intro .intro-copy{max-width:none}
+.home .intro .lead{font-size:clamp(1.15rem,2vw,1.4rem);margin-top:0}
+.home .intro .about-btn{margin-top:22px}
+@media(max-width:1000px){.home .intro{width:100%;margin:60px 0 70px}}
+@media(max-width:700px){.home .intro{padding:24px;margin:36px 0 56px}}
+
+/* ---- Home intro card uses the same typeface as the nav (IBM Plex Mono, thin) ---- */
+.home .intro,.home .intro p,.home .intro .lead,.home .intro a{font-family:var(--mono)}
+.home .intro .lead{font-weight:300;text-transform:uppercase;letter-spacing:.05em;line-height:1.6;font-size:clamp(1rem,1.7vw,1.2rem)}
+.home .intro .hl{font-weight:400}
+.home .intro-copy>p:not(.lead):not(.links){font-weight:300;font-size:14px;line-height:1.8;letter-spacing:.01em}
+.home .intro .links a:first-child{text-transform:uppercase;letter-spacing:.1em;font-size:12.5px}
+.home .intro .about-btn{text-transform:uppercase;letter-spacing:.1em;font-size:12.5px;font-weight:400}
+
+/* ---- Smaller big page titles (Projects + About share this) ---- */
+.page-title--big h1{font-size:clamp(2rem,4vw,2.9rem);letter-spacing:.08em}
+.page-title--big{padding:56px 0 30px}
+@media(max-width:700px){.page-title--big{padding:36px 0 20px}.page-title--big h1{letter-spacing:.05em}}
+
+/* ---- Let the blob background run behind the footer on About/Projects ---- */
+.about-blobs{bottom:-130px}
+footer.wrap{position:relative;z-index:2}
+
+/* Home: no separator line above Featured work */
+.home .section{border-top:0}

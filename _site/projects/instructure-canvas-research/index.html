@@ -8,13 +8,14 @@
     <link rel="icon" type="image/png" href="/assets/owen-logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css?v=1798234619" />
   </head>
   <body>
     <header class="site-header wrap">
       <a class="brand" href="/" aria-label="Owen Widdis home"><img class="brand-mark" src="/assets/owen-logo.png" alt="" /> Owen Widdis</a>
-      <nav aria-label="Primary navigation">
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+      <nav id="site-nav" aria-label="Primary navigation">
         <a href="/projects.html">Projects</a>
         <a href="/about.html">About</a>
         <a href="/assets/resume.pdf" target="_blank" rel="noreferrer">Résumé</a>
@@ -27,30 +28,69 @@
   <a class="back-link" href="/projects.html">← All projects</a>
   <p class="project-kind">UX research · Product strategy</p>
   <h1>Product Strategy for Instructure (Canvas LMS)</h1>
-  <p class="lead">A semester-long client-based research project on adapting educational products to a fast-changing learning landscape.</p>
+  <p class="lead">A semester-long client project researching how Canvas can better support learners on non-traditional pathways, based on 12 stakeholder interviews.</p>
 
   
-  <a class="project-hero-link" href="/assets/covers/instructure.jpg" target="_blank" rel="noopener">
-    <img class="project-hero" src="/assets/covers/instructure.jpg" alt="Product Strategy for Instructure (Canvas LMS) map" />
+
+  
+  <a class="project-hero-link" href="/assets/covers/instructure-header.jpg" target="_blank" rel="noopener">
+    <img class="project-hero" src="/assets/covers/instructure-header.jpg" alt="Product Strategy for Instructure (Canvas LMS) map" />
   </a>
   
 
   <div class="metadata">
     <b>When</b><span>Fall 2025</span>
-    <b>Tools</b><span>Stakeholder interviews · Literature review · Affinity mapping</span>
-    <b>Role</b><span>Client-based research project</span>
+    <b>Tools</b><span>Stakeholder interviews · Literature review · Affinity mapping · Figma</span>
+    <b>Role</b><span>Interviewer, analyst and co-author · SI 500, with Yiling Yang, Zhitai Jin and Sarah Lee</span>
   </div>
 
   <div class="prose project-body">
-    <p>A semester-long consulting engagement with Instructure, maker of the Canvas LMS — not a classroom exercise, the deliverable went directly to the client.</p>
+    <p>A semester-long consulting project for Instructure, the company behind the Canvas LMS, completed for SI 500 (Problem Solving with People, Information, &amp; Technology) at the University of Michigan School of Information. Our team of four delivered a final report and presentation directly to the client.</p>
+
+<p><img src="/assets/covers/instructure.jpg" alt="Our four-person team after presenting our findings" />
+<em>My wonderful and amazing team!</em></p>
+
+<h2 id="the-question">The question</h2>
+
+<p>Fewer young adults are choosing traditional four-year degrees, driven by cost, geography and declining trust in institutions. More are turning to vocational training, apprenticeships and industry certifications. We asked:</p>
+
+<blockquote>
+  <p>How might Instructure help students pursuing non-traditional programs leverage pathway-specific characteristics, like hands-on practice or industry alignment, to further develop durable skills such as communication, collaboration, and critical thinking?</p>
+</blockquote>
+
+<p>We focused on three themes in learners’ experiences: autonomy, access and community.</p>
 
 <h2 id="process">Process</h2>
 
-<p>Conducted a literature review and stakeholder interviews, synthesized findings through affinity mapping, and presented three research-backed recommendations directly to Instructure, tying each one explicitly to their product strategy and business goals.</p>
+<ul>
+  <li><strong>Literature review.</strong> Each of us researched who alternative-pathway learners are, how soft skills develop and are measured, how civic engagement relates to enrollment, and what outcomes look like for these learners.</li>
+  <li><strong>Interviews.</strong> We identified five stakeholder groups and wrote a protocol for each. We completed 12 interviews: 6 virtual (30–60 min) and 6 short in-person (5–10 min). Participants included Washtenaw Community College students, a University of Michigan student, a local employer, two program directors and an Instructure representative. I led or co-led seven of them.</li>
+  <li><strong>Analysis.</strong> We turned each interview transcript into sticky notes in a shared Figma board, then affinity-mapped them in three rounds: clusters, meta-clusters and meta-meta-clusters. The process took about a month and shaped our findings.</li>
+  <li><strong>Iteration.</strong> Feedback from instructors and peers, and what we learned in each interview, refined our protocol as we went.</li>
+</ul>
+
+<h2 id="what-did-we-learn">What did we learn?</h2>
+
+<ol>
+  <li><strong>Learners want structured autonomy.</strong> Alternative-pathway learners are self-directed and are often balancing work and family. They value flexible, self-paced tools that still provide enough structure for progress, reflection and feedback.</li>
+  <li><strong>Autonomy can become isolation.</strong> Without dorms, student organizations or cohorts, these learners have fewer natural ways to meet peers and mentors. Community and supportive networks matter a great deal to them.</li>
+  <li><strong>Employers value teamwork and adaptability.</strong> Employers and program directors both stressed intentionally building durable skills, and alternative programs vary widely in how much they do.</li>
+</ol>
+
+<h2 id="recommendations">Recommendations</h2>
+
+<ol>
+  <li><strong>A unified community space in Canvas.</strong> Consolidate Course Chat, BigBlueButton and Course Collaboration into one cohesive feature with a short onboarding tutorial, mobile support, synchronous and asynchronous options, and instructor controls. This is low to moderate effort and could be rolled out incrementally.</li>
+  <li><strong>A tiered durable-skills package.</strong> Give institutions low-, moderate- or high-commitment options, from micro-activities and peer discussion prompts up to a semester-long group project with assessments tied to Instructure’s Mastery infrastructure.</li>
+  <li><strong>A durable-skills resource and institution network directory.</strong> Centralize career supports, resources and peer networks to reduce navigation friction. Populating it is the hard part, so we sketched a workflow that uses institutional URL patterns and machine learning, with human quality checks.</li>
+</ol>
+
+<h2 id="limitations-and-next-steps">Limitations and next steps</h2>
+
+<p>Scheduling constraints left us with uneven coverage across stakeholder groups, especially employers and traditional-pathway students. All interviews were local to Ann Arbor, and we had no time for surveys or focus groups. With more time we would wireframe, prototype and usability-test the recommendations inside Canvas.</p>
 
   </div>
 
-  
   
 </article>
 
@@ -86,6 +126,17 @@
           var r = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
           window.scrollTo({ top: 0, behavior: r ? 'auto' : 'smooth' });
         });
+      })();
+    </script>
+    <script>
+      (function () {
+        var t = document.querySelector('.nav-toggle'), h = document.querySelector('.site-header');
+        if (!t) return;
+        function set(o) { h.classList.toggle('nav-open', o); t.setAttribute('aria-expanded', o); t.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); }
+        t.addEventListener('click', function () { set(!h.classList.contains('nav-open')); });
+        document.querySelectorAll('#site-nav a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+        document.addEventListener('click', function (e) { if (!h.contains(e.target)) set(false); });
       })();
     </script>
   </body>
