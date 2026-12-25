@@ -550,3 +550,17 @@ footer.wrap{position:relative;z-index:2}
 
 /* Home: no separator line above Featured work */
 .home .section{border-top:0}
+
+/* ---- Projects page: full-screen background image at 30%, same approach as home ---- */
+.projects .page-ghost{background-image:url("assets/projects-bg.jpg");background-position:center;opacity:.15}
+
+/* ---- Projects: content sits on cards like the home intro card ---- */
+.projects .thumb-group{background:rgba(17,19,19,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:36px;margin:0 0 28px}
+@media (max-width:700px){.projects .thumb-group{padding:20px;border-radius:22px}}
+
+/* ---- About: map background at 15% + content cards ---- */
+.about .page-ghost{background-image:url("assets/about-bg.jpg");background-position:center;opacity:.15}
+.about .about-section{background:rgba(17,19,19,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:36px;margin:0 0 28px}
+@media (max-width:700px){.about .about-section{padding:20px;border-radius:22px}}
