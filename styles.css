@@ -489,3 +489,8 @@ h1,h2,h3,.intro h1,.page-title h1,.page-title--big h1,.prose h2,.project-list h2
   .hero-tiger img{object-position:48% 12%}
   .hero-tiger + .intro{margin-top:-110px;padding:26px;border-radius:22px;gap:22px}
 }
+
+/* ---- Home card: single column, higher up, translucent so the tiger shows through ---- */
+.hero-tiger + .intro{grid-template-columns:1fr;margin-top:-400px;background:rgba(17,19,19,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hero-tiger + .intro .intro-copy{max-width:760px}
+@media(max-width:700px){.hero-tiger + .intro{margin-top:-300px;background:rgba(17,19,19,.62)}}
