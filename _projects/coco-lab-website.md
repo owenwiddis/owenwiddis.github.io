@@ -7,7 +7,7 @@ summary: "Migrated a research lab's website from Weebly to WordPress and rebuilt
 date_label: "Summer–Fall 2026"
 tools: ["WordPress", "Elementor", "PHP", "Advanced Custom Fields", "JavaScript", "CSS", "Yoast SEO"]
 role: "Lead developer and site administrator"
-thumb: /assets/thumbs/icon-coco.png
+thumb: /assets/thumbs/icon-coco.svg
 cover: /assets/covers/icon-coco.png
 featured: true
 year: 2026
