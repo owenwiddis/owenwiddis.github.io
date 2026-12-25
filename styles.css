@@ -464,3 +464,28 @@ img{max-width:100%;height:auto}
 .project-actions{margin:0 0 28px}
 .btn-github{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--text);font-size:14px;font-weight:500;text-decoration:none;transition:border-color .15s ease,transform .15s ease}
 .btn-github:hover{border-color:var(--accent);transform:translateY(-2px)}
+
+/* ---- Mono / uppercase typography for nav + headings ---- */
+.brand{font-family:var(--mono);font-weight:400;text-transform:uppercase;letter-spacing:.14em;font-size:18px;white-space:nowrap}
+.site-header nav a{font-family:var(--mono);font-weight:400;text-transform:uppercase;letter-spacing:.12em;font-size:13px}
+h1,h2,h3,.intro h1,.page-title h1,.page-title--big h1,.prose h2,.project-list h2,.thumb-card h3,.thumb-group h2,.project-page h1,.project-body h2,.project-body h3{font-family:var(--mono);font-weight:300;text-transform:uppercase;letter-spacing:.06em}
+.page-title h1,.page-title--big h1{line-height:1.05}
+.project-page h1{font-size:clamp(1.5rem,3.4vw,2.3rem);line-height:1.2}
+.project-body h2{font-size:1.15rem}
+.project-body h3{font-size:1rem}
+.thumb-card h3,.big3-grid .thumb-card h3{font-size:1.02rem;line-height:1.35}
+.thumb-group h2{font-size:1.1rem}
+@media(max-width:700px){.brand{font-size:15px;letter-spacing:.1em}.site-header nav a{font-size:14px}}
+
+/* ---- Home: full-bleed tiger hero under the nav, intro on an opaque card ---- */
+.hero-tiger{position:relative;z-index:0;width:100vw;margin:-74px 0 0 calc(50% - 50vw);height:clamp(520px,84vh,860px);overflow:hidden}
+.hero-tiger img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 14%;opacity:.72;
+  -webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 100%);mask-image:linear-gradient(to bottom,#000 55%,transparent 100%)}
+.hero-tiger + .intro{position:relative;z-index:2;margin-top:-170px;padding:44px;background:rgba(17,19,19,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:28px;gap:44px;align-items:center}
+.hero-tiger + .intro::before{display:none}
+.hero-tiger + .intro .lead{margin-top:0}
+@media(max-width:700px){
+  .hero-tiger{height:clamp(420px,72vh,640px);margin-top:-80px}
+  .hero-tiger img{object-position:48% 12%}
+  .hero-tiger + .intro{margin-top:-110px;padding:26px;border-radius:22px;gap:22px}
+}

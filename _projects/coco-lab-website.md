@@ -8,7 +8,7 @@ date_label: "Summer–Fall 2026"
 tools: ["WordPress", "Elementor", "PHP", "Advanced Custom Fields", "JavaScript", "CSS", "Yoast SEO"]
 role: "Lead developer and site administrator"
 thumb: /assets/thumbs/icon-coco.png
-cover: /assets/covers/icon-coco.png
+cover: /assets/covers/coco-cover.png
 featured: true
 year: 2026
 sort_key: 202699
