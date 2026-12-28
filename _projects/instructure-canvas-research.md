@@ -25,7 +25,7 @@ Fewer young adults are choosing traditional four-year degrees, driven by cost, g
 
 > How might Instructure help students pursuing non-traditional programs leverage pathway-specific characteristics, like hands-on practice or industry alignment, to further develop durable skills such as communication, collaboration, and critical thinking?
 
-We focused on three themes in learners' experiences: autonomy, access and community.
+We focused on three themes in learners' experiences: their autonomy, edcuational access and community.
 
 ## Process
 

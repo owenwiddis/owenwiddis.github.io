@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/styles.css?v=1798481712" />
+    <link rel="stylesheet" href="/styles.css?v=1798489353" />
   </head>
   <body>
     <header class="site-header wrap">
@@ -90,7 +90,7 @@
     <script>
       document.documentElement.classList.add('js');
       document.addEventListener('DOMContentLoaded', function () {
-        var sel = '.intro > *, .section, .section--stacked, .about-section, .thumb-group, .thumb-card, .edu-list li, .exp-list li, .project-page > *';
+        var sel = '.intro > *, .section, .section--stacked, .about-section, .thumb-group, .thumb-card, .edu-list li, .exp-list li, .project-page > *:not(.project-body)';
         var imgSel = '.intro img, .about-portrait, .about-polaroid, .about-bento img, .about-split img';
         var els = document.querySelectorAll(sel + ',' + imgSel);
         if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('is-in'); }); return; }

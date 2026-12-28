@@ -31,7 +31,7 @@
     <script>
       document.documentElement.classList.add('js');
       document.addEventListener('DOMContentLoaded', function () {
-        var sel = '.intro > *, .section, .section--stacked, .about-section, .thumb-group, .thumb-card, .edu-list li, .exp-list li, .project-page > *';
+        var sel = '.intro > *, .section, .section--stacked, .about-section, .thumb-group, .thumb-card, .edu-list li, .exp-list li, .project-page > *:not(.project-body)';
         var imgSel = '.intro img, .about-portrait, .about-polaroid, .about-bento img, .about-split img';
         var els = document.querySelectorAll(sel + ',' + imgSel);
         if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('is-in'); }); return; }
