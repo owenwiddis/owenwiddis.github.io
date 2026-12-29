@@ -16,29 +16,21 @@ order: 10
 
 ## Objective
 
-Environmental justice research often hinges on a fairly direct spatial question: are hazards distributed evenly across a population, or do they disproportionately fall on specific communities? This lab tested that question directly for Wayne County, Michigan, using EPA Toxics Release Inventory (TRI) facility addresses and Census block-group demographic data — asking whether minority populations near TRI sites are exposed at a higher rate than the county's minority population as a whole, and testing whether the answer changes depending on how "nearby" gets measured.
+Environmental justice research often hinges on a fairly direct spatial question: are hazards distributed evenly across a population, or do they disproportionately fall on specific communities? In this lab, I tested that question directly for Wayne County, Michigan, using EPA Toxics Release Inventory (TRI) facility addresses and Census block-group demographic data. More specifically, I investigated whether minority populations near TRI sites are exposed at a higher rate than the county's minority population as a whole, and tested whether the answer changes depending on how "nearby" is measured. I used the roads feature class from the Michigan GIS Open Data Portal to build an address locator and geocode the addresses. Combining the geocoded addresses with census data from the US Census Bureau, I described the racial composition of populations in proximity to the point data for facilities contained in the TRI.
 
-## What an address locator does
+## Geocoding Addresses
 
-An address locator converts a text-based address — something like "440 Church St., Ann Arbor" — into a georeferenced location the GIS can actually place on a map. It works by using a reference dataset (in this case, a roads feature class) that encodes address ranges along each street segment — the house numbers on the left and right sides of a given road segment, plus its geographic coordinates. Given a new address, the locator finds the matching street segment and interpolates roughly where along that segment the address should fall, giving previously non-spatial tabular data (like the TRI facility list) real spatial reference.
-
-**Minimum candidate score** is the threshold an address has to clear just to be considered a possible match at all — it determines whether a given address even enters the pool of candidates that then get evaluated further. **Minimum match score** is a stricter threshold applied on top of that: it's the score an address needs to actually be accepted as a confirmed match rather than left as an ambiguous candidate. Adjusting this value directly trades off completeness against accuracy — a looser threshold matches more addresses automatically, but risks accepting some incorrect matches along with them.
+An address locator converts a text-based address into a georeferenced location the GIS can actually place on a map. Given a new address, the locator finds the matching street segment and interpolates roughly where along that segment the address should fall, giving previously non-spatial tabular data (like the TRI facility list) real spatial reference.
 
 ## Analysis 1: whole block groups
 
 The first approach selected any census block group that intersected a one-mile buffer around the TRI sites, and then used that block group's *entire* population — regardless of how much of the block group's actual area fell inside the buffer.
 
-| Field | Sum intersecting buffer | Percentage |
-|---|---|---|
-| POP2000 | 1,019 | 100% |
-| WHITE | 435 | 42.7% |
-| MINORITY | 584 | 57.3% |
-
-| Field | Sum within county | Percentage |
-|---|---|---|
-| POP2000 | 2,071 | 100% |
-| WHITE | 1,075 | 51.9% |
-| MINORITY | 996 | 48.1% |
+| Group | Within buffer | % of buffer | Within county | % of county |
+|---|--:|--:|--:|--:|
+| Total population (POP2000) | 1,019 | 100% | 2,071 | 100% |
+| White | 435 | 42.7% | 1,075 | 51.9% |
+| Minority | 584 | 57.3% | 996 | 48.1% |
 
 The comparison here already tells a fairly clear story. At the county level, white individuals make up the slight majority of the population (51.9%). But among block groups located near TRI facilities, that flips — minority residents make up 57.3% of the population, well above their 48.1% county-wide share. Aggregating up to whole block groups actually *understates* the finer-grained pattern somewhat, since it pulls in population from parts of a block group that may sit outside the actual one-mile buffer — but even with that dilution, the disparity is still large and clearly directional.
 

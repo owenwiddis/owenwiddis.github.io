@@ -572,3 +572,18 @@ footer.wrap{position:relative;z-index:2}
   .about-bento--conf .conf-b{grid-column:1;grid-row:2;aspect-ratio:4/3}
   .about-bento--conf .conf-b img{position:static;inset:auto;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 }
+
+/* ---- No arrow glyphs on phones (they render as emoji) ---- */
+@media(max-width:700px){
+  .arr{display:none}
+  .project-hero-link::after{content:"Click to view full size"}
+}
+
+/* ---- Tables in project write-ups ---- */
+.project-body table{display:block;overflow-x:auto;width:100%;border-collapse:separate;border-spacing:0;margin:26px 0;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.project-body table thead,.project-body table tbody{display:table;width:100%;table-layout:auto}
+.project-body th,.project-body td{padding:12px 18px;text-align:left;border-bottom:1px solid var(--line);font-size:15px;white-space:nowrap}
+.project-body th{font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:rgba(255,255,255,.03)}
+.project-body tbody tr:last-child td{border-bottom:0}
+.project-body td{color:var(--text)}
+.project-body th[style*="right"],.project-body td[style*="right"]{text-align:right;font-variant-numeric:tabular-nums}

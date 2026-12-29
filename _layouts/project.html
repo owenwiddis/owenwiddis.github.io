@@ -8,7 +8,7 @@ layout: default
   <p class="lead">{{ page.summary }}</p>
 
   {% if page.github %}
-  <p class="project-actions"><a class="btn-github" href="{{ page.github }}" target="_blank" rel="noreferrer">View on GitHub ↗</a></p>
+  <p class="project-actions"><a class="btn-github" href="{{ page.github }}" target="_blank" rel="noreferrer">View on GitHub <span class="arr">↗</span></a></p>
   {% endif %}
 
   {% if page.cover %}
@@ -30,6 +30,6 @@ layout: default
   </div>
 
   {% if page.external %}
-  <p class="note"><a href="{{ page.external }}" target="_blank" rel="noreferrer">View interactive prototype ↗</a></p>
+  <p class="note"><a href="{{ page.external }}" target="_blank" rel="noreferrer">View interactive prototype <span class="arr">↗</span></a></p>
   {% endif %}
 </article>
