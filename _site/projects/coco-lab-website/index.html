@@ -16,7 +16,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/styles.css?v=1798603302" />
+    <link rel="stylesheet" href="/styles.css?v=1798603767" />
   </head>
   <body>
     <header class="site-header wrap">
@@ -67,9 +67,7 @@ connected to anything else.</p>
 <h3 id="migration">Migration</h3>
 
 <p>I moved the site to WordPress.com Business using a Hello Elementor child theme and
-pointed the lab’s existing domain at it by switching nameservers. This included
-untangling a stubborn conflict where the old Weebly connection kept intercepting
-traffic after the DNS change.</p>
+pointed the lab’s existing domain at it by switching nameservers.</p>
 
 <h3 id="data-model">Data model</h3>
 
@@ -77,14 +75,6 @@ traffic after the DNS change.</p>
 members, media mentions, and public engagement items) with Advanced Custom Fields, a WordPress plugin,
 holding the details: authors, journal, DOI, abstract, research area, linked lab
 members, and so on.</p>
-
-<div class="language-php highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$keywords_raw</span> <span class="o">=</span> <span class="nf">get_field</span><span class="p">(</span><span class="s1">'research_keywords'</span><span class="p">);</span>
-<span class="nv">$keywords</span> <span class="o">=</span> <span class="nv">$keywords_raw</span> <span class="o">?</span> <span class="nb">array_map</span><span class="p">(</span><span class="s1">'trim'</span><span class="p">,</span> <span class="nb">explode</span><span class="p">(</span><span class="s1">','</span><span class="p">,</span> <span class="nv">$keywords_raw</span><span class="p">))</span> <span class="o">:</span> <span class="k">array</span><span class="p">();</span>
-
-<span class="k">foreach</span> <span class="p">(</span><span class="nv">$keywords</span> <span class="k">as</span> <span class="nv">$keyword</span><span class="p">)</span> <span class="p">{</span>
-    <span class="k">echo</span> <span class="s1">'&lt;span class="keyword-tile"&gt;'</span> <span class="mf">.</span> <span class="nf">esc_html</span><span class="p">(</span><span class="nv">$keyword</span><span class="p">)</span> <span class="mf">.</span> <span class="s1">'&lt;/span&gt;'</span><span class="p">;</span>
-<span class="p">}</span>
-</code></pre></div></div>
 
 <h3 id="custom-templates">Custom templates</h3>
 

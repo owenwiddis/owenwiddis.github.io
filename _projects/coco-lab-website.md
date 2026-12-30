@@ -30,9 +30,7 @@ Live site: [coexistencegroup.com](https://coexistencegroup.com)
 ### Migration
 
 I moved the site to WordPress.com Business using a Hello Elementor child theme and
-pointed the lab's existing domain at it by switching nameservers. This included
-untangling a stubborn conflict where the old Weebly connection kept intercepting
-traffic after the DNS change. 
+pointed the lab's existing domain at it by switching nameservers. 
 
 ### Data model
 
@@ -40,15 +38,6 @@ Content is stored as custom post types (publications, research topics, team
 members, media mentions, and public engagement items) with Advanced Custom Fields, a WordPress plugin,
 holding the details: authors, journal, DOI, abstract, research area, linked lab
 members, and so on.
-
-```php
-$keywords_raw = get_field('research_keywords');
-$keywords = $keywords_raw ? array_map('trim', explode(',', $keywords_raw)) : array();
-
-foreach ($keywords as $keyword) {
-    echo '<span class="keyword-tile">' . esc_html($keyword) . '</span>';
-}
-```
 
 ### Custom templates
 
