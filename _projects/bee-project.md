@@ -30,7 +30,7 @@ Community science platforms like iNaturalist produce a lot of bee records, but w
 - **Only 2025 had significant local clusters.** After correction, August 2025 had five High–High cells county-wide, three of them in Urban 58, all in the Grand Rapids core. 2023 and 2024 had none.
 - **More years sharpen the picture.** In Interior 30, pooling eleven Augusts (619 reports) left one High–High cell (122 reports) in the same core and two Low–Low cells to the north. The three-August window (353 reports) had none after correction.
 
-![Interior 30 by August window. Left: report counts on a shared scale. Right: BH-adjusted LISA significance in the same cells.](/assets/bee/temporal_lisa.png)
+![Bee reports in the Interior 30 cells, on a shared color scale. Left: August 2023–2025, with no significant cells. Right: August 2016–2026, with one High–High cell outlined in red and two Low–Low cells in blue.](/assets/bee/temporal_lisa.png)
 
 ## Takeaways and limits
 
