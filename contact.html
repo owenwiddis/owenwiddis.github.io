@@ -1,0 +1,45 @@
+---
+layout: default
+body_class: contact
+title: Contact
+description: "Get in touch with Owen Widdis about geospatial data, GIS, and environmental work."
+---
+<div class="page-ghost" aria-hidden="true"></div>
+<section class="page-title page-title--big">
+  <h1>Contact</h1>
+</section>
+
+<div class="contact-wrap">
+  <section class="contact-card">
+    <p class="section-label">Email</p>
+    <p class="contact-lead">The best way to reach me is by email.</p>
+    <a class="contact-email" href="mailto:walkerwiddis@gmail.com">walkerwiddis@gmail.com</a>
+    <button class="contact-btn contact-btn--ghost" type="button" id="copy-email">Copy address</button>
+    <p class="section-label contact-elsewhere">Site feedback</p>
+    <p class="contact-note">If you have a critique or recommendation, spot an error, or run into an accessibility issue on this site, please reach out about that too. I'd like to know so I can fix it.</p>
+    <p class="section-label contact-elsewhere">Elsewhere</p>
+    <p class="contact-links">
+      <a href="https://www.linkedin.com/in/owen-widdis-041470220/" target="_blank" rel="noreferrer">LinkedIn</a>
+      <a href="https://github.com/owenwiddis" target="_blank" rel="noreferrer">GitHub</a>
+    </p>
+  </section>
+</div>
+
+<script>
+  (function () {
+    var address = 'walkerwiddis@gmail.com';
+    var copy = document.getElementById('copy-email');
+
+    copy.addEventListener('click', function () {
+      function done(text) {
+        copy.textContent = text;
+        setTimeout(function () { copy.textContent = 'Copy address'; }, 2000);
+      }
+      if (!navigator.clipboard) { done('Could not copy'); return; }
+      navigator.clipboard.writeText(address).then(
+        function () { done('Copied'); },
+        function () { done('Could not copy'); }
+      );
+    });
+  })();
+</script>

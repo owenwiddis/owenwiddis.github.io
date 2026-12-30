@@ -17,7 +17,7 @@ order: 2
 
 ## Background
 
-I'm a stupid research assistant in the Conservation & Coexistence Research Group at the
+I'm a research assistant in the Conservation & Coexistence Research Group at the
 University of Michigan School for Environment and Sustainability. The group
 studies how people and wildlife share landscapes. When I started, the lab's site lived on Weebly,
 where publications were static text, profiles were hard to update, and nothing
