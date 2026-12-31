@@ -8,6 +8,7 @@ description: "Owen Widdis - environmental data, GIS, and research."
 
 <section class="intro" id="about">
   <div class="intro-copy">
+    <h1 class="visually-hidden">Owen Widdis</h1>
     <p class="lead">I'm Owen Widdis. I work with <span class="hl">spatial data</span> and <span class="hl">machine learning</span> to answer questions about the places we live and the systems around us.</p>
     <p>I'm an M.S. Data Analytics candidate at the University of Michigan School of Information, with a geospatial and environmental focus. My work so far spans wildlife research, hazard analysis, machine learning applications, and environmental mapping. I'm interested in ethical applications and development of powerful and evolutionary technologies.</p>
     <p class="links"><a href="{{ '/projects.html' | relative_url }}">View projects →</a><a class="social-link social-link--lg" href="https://github.com/owenwiddis" target="_blank" rel="noreferrer" aria-label="GitHub"><img src="{{ '/assets/icons/github-mark-2.png' | relative_url }}" alt="" /></a><a class="social-link social-link--lg" href="https://www.linkedin.com/in/owen-widdis-041470220/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><img src="{{ '/assets/icons/linkedin-mark-p-500-1.png' | relative_url }}" alt="" /></a></p>
@@ -16,7 +17,7 @@ description: "Owen Widdis - environmental data, GIS, and research."
 </section>
 
 <section class="section section--stacked" aria-labelledby="projects-heading">
-  <p class="section-label" id="projects-heading">Featured work</p>
+  <p class="section-label" id="projects-heading" role="heading" aria-level="2">Featured work</p>
   <div>
     <div class="big3-grid">
       {% assign big3 = site.projects | where: "section", "big3" | sort: "order" %}

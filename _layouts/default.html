@@ -23,6 +23,7 @@
     <link rel="stylesheet" href="{{ '/styles.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
   </head>
   <body{% if page.body_class %} class="{{ page.body_class }}"{% endif %}>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header wrap">
       <a class="brand" href="{{ '/' | relative_url }}" aria-label="Owen Widdis home"><img class="brand-mark" src="{{ '/assets/owen-logo.png' | relative_url }}" alt="" /> Owen Widdis</a>
       <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
@@ -34,7 +35,7 @@
       </nav>
     </header>
 
-    <main class="wrap">
+    <main class="wrap" id="main" tabindex="-1">
       {{ content }}
     </main>
 
@@ -79,6 +80,37 @@
         document.querySelectorAll('#site-nav a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
         document.addEventListener('click', function (e) { if (!h.contains(e.target)) set(false); });
+      })();
+    </script>
+    <script>
+      (function () {
+        // Let keyboard users scroll code blocks and tables that are wider than the screen.
+        var areas = [];
+        document.querySelectorAll('.project-body table').forEach(function (table) {
+          if (table.closest('.highlight')) return;
+          var wrap = document.createElement('div');
+          wrap.className = 'table-scroll';
+          table.parentNode.insertBefore(wrap, table);
+          wrap.appendChild(table);
+          areas.push([wrap, 'Scrollable table']);
+        });
+        document.querySelectorAll('.project-body pre').forEach(function (pre) { areas.push([pre, 'Scrollable code']); });
+        function update() {
+          areas.forEach(function (a) {
+            if (a[0].scrollWidth > a[0].clientWidth) {
+              a[0].setAttribute('tabindex', '0');
+              a[0].setAttribute('role', 'group');
+              a[0].setAttribute('aria-label', a[1]);
+            } else {
+              a[0].removeAttribute('tabindex');
+              a[0].removeAttribute('role');
+              a[0].removeAttribute('aria-label');
+            }
+          });
+        }
+        update();
+        window.addEventListener('load', update);
+        window.addEventListener('resize', update);
       })();
     </script>
   </body>
