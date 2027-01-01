@@ -2,7 +2,7 @@
 title: "Extreme Weather Cascade Explorer"
 categoryLabel: "Network analysis · Natural hazards"
 category: gis
-section: si
+section: big3
 summary: "A Python tool that links 16 years of California disasters into a network, to show how a drought, fire or flood may have set up the next one."
 date_label: "SI 507, May 2026"
 tools: ["Python", "NetworkX", "Streamlit", "pandas", "NOAA Storm Events"]
@@ -11,7 +11,7 @@ cover: /assets/covers/weather-cascade.png
 github: https://github.com/owenwiddis/si507-final-project
 year: 2026
 sort_key: 202599
-order: 11
+order: 1.5
 ---
 In December 2017, the Thomas Fire burned through the hills above Santa Barbara. A month later, heavy rain sent those hillsides down into Montecito and killed 21 people. In NOAA's storm database, the fire and the debris flow are separate rows with nothing connecting them.
 
