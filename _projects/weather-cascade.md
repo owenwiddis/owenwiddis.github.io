@@ -4,7 +4,7 @@ categoryLabel: "Network analysis · Natural hazards"
 category: gis
 section: si
 summary: "A Python tool that links 16 years of California disasters into a network, to show how a drought, fire or flood may have set up the next one."
-date_label: "SI 507, Winter 2026"
+date_label: "SI 507, May 2026"
 tools: ["Python", "NetworkX", "Streamlit", "pandas", "NOAA Storm Events"]
 role: "Final project, SI 507"
 cover: /assets/covers/weather-cascade.png
